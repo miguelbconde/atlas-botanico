@@ -104,7 +104,7 @@
         <section class="bloco" aria-labelledby="t-mais">
           <h2 id="t-mais">Para ver com calma</h2>
           <div class="linha-botoes">
-            <a class="botao" href="#/contemplar">${svg("olho")} Contemplar as pranchas</a>
+            <a class="botao" href="#/contemplar">${svg("olho")} Folhear as pranchas</a>
             <a class="botao" href="#/historia">${svg("relogio")} A história das plantas</a>
           </div>
         </section>`
@@ -193,7 +193,7 @@
           <div class="escolhas">${b("letra", "normal", "Aa", "a1")}${b("letra", "grande", "Aa", "a2")}${b("letra", "enorme", "Aa", "a3")}</div></section>
         <section class="bloco"><h2>Cores da tela</h2>
           <div class="escolhas">${b("tema", "claro", "Clara")}${b("tema", "escuro", "Escura")}${b("tema", "contraste", "Mais contraste")}</div></section>
-        <section class="bloco"><h2>Movimento</h2><p class="nota">No modo Contemplar, as imagens se aproximam devagar. Se isso incomodar, escolha Parado.</p>
+        <section class="bloco"><h2>Movimento</h2><p class="nota">Ao passar as pranchas, elas deslizam devagar de uma para outra. Se isso incomodar, escolha Parado.</p>
           <div class="escolhas" style="grid-template-columns:1fr 1fr">${b("movimento", "normal", "Suave")}${b("movimento", "menos", "Parado")}</div></section>
         <section class="bloco"><h2>Ter o atlas na tela do celular</h2>
           ${instalavel ? `<button class="botao cheio" id="instalar">Colocar na tela inicial</button>` :
@@ -288,43 +288,55 @@
     requestAnimationFrame(ajusta); div.querySelector('[data-z="x"]').focus();
   }
 
-  /* ---------- contemplar ---------- */
-  let relogioSlides = null;
+  /* ---------- contemplar: passar as pranchas com o dedo ---------- */
+  let relogioSlides = null, ordemCont = null, posCont = 0;
   function abreContemplar() {
     fechaCamadas();
-    const lista = P.filter(p => IMG[p.id]).sort(() => Math.random() - .5);
-    let i = 0, tocando = true;
+    if (!ordemCont) ordemCont = P.filter(p => IMG[p.id]).sort(() => Math.random() - .5);
+    const lista = ordemCont;
+    let i = posCont, sozinho = false;
     const div = document.createElement("div");
     div.className = "contemplar"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Contemplar as pranchas");
-    div.innerHTML = `<button class="botao sair" data-c="sair">${svg("fechar")} Sair</button>
-      <div class="palco"></div><div class="legenda" aria-live="polite"></div>
-      <div class="controles"><button class="botao" data-c="ant" aria-label="Anterior">${svg("voltar")}</button>
-      <button class="botao" data-c="pausa">${svg("pausa")} <span>Pausar</span></button>
-      <button class="botao" data-c="prox" aria-label="Próxima">${svg("seguir")}</button></div>`;
-    const palco = div.querySelector(".palco"), leg = div.querySelector(".legenda");
-    function mostra() {
-      const p = lista[i];
-      const s = document.createElement("div"); s.className = "slide";
-      s.innerHTML = `<img src="${IMG[p.id].g}" alt="Ilustração botânica de ${esc(p.nome)}">`;
-      palco.appendChild(s);
-      const img = s.querySelector("img");
-      const ativa = () => requestAnimationFrame(() => { palco.querySelectorAll(".slide.ativo").forEach(o => { o.classList.remove("ativo"); setTimeout(() => o.remove(), 2600); }); s.classList.add("ativo"); });
-      img.complete ? ativa() : (img.onload = ativa, img.onerror = ativa);
+    div.innerHTML = `<div class="topo-cont"><span><span class="contador" aria-live="polite"></span><span class="dica"> · deslize para os lados</span></span>
+        <button class="botao sair" data-c="sair">${svg("fechar")} Sair</button></div>
+      <div class="trilho" tabindex="0" aria-label="Pranchas. Passe o dedo para os lados.">${lista.map((p, k) => `
+        <figure class="slide"><button class="prancha-cont" data-ficha="${p.id}" aria-label="Abrir a ficha de ${esc(p.nome)}">
+          <img src="${k === i ? IMG[p.id].g : ""}" data-src="${IMG[p.id].g}" alt="Ilustração botânica de ${esc(p.nome)}" width="${IMG[p.id].gw}" height="${IMG[p.id].gh}"></button></figure>`).join("")}</div>
+      <div class="legenda"></div>
+      <div class="controles"><button class="botao" data-c="ant" aria-label="Prancha anterior">${svg("voltar")}</button>
+        <button class="botao" data-c="ficha">${svg("folhas")} Ver a ficha</button>
+        <button class="botao" data-c="prox" aria-label="Próxima prancha">${svg("seguir")}</button></div>
+      <div class="controles baixo"><button class="botao discreto" data-c="sozinho" aria-pressed="false">${svg("tocar")} <span>Passar sozinho</span></button></div>`;
+    const trilho = div.querySelector(".trilho"), leg = div.querySelector(".legenda"), cont = div.querySelector(".contador");
+    const slides = [...trilho.children];
+    const carrega = k => { const im = slides[k] && slides[k].querySelector("img"); if (im && !im.getAttribute("src")) im.src = im.dataset.src; };
+    function atualiza() {
+      const p = lista[i]; posCont = i;
       leg.innerHTML = `<strong>${esc(p.nome)}</strong><span class="cientifico">${esc(p.cientifico)}</span>`;
-      const prox = lista[(i + 1) % lista.length]; new Image().src = IMG[prox.id].g;
+      cont.textContent = `${i + 1} de ${lista.length}`;
+      [i - 1, i, i + 1, i + 2].forEach(k => carrega((k + lista.length) % lista.length));
     }
-    const passo = d => { i = (i + d + lista.length) % lista.length; mostra(); };
-    const reinicia = () => { clearInterval(relogioSlides); if (tocando) relogioSlides = setInterval(() => passo(1), 12000); };
+    const vai = (k, suave = true) => { i = (k + lista.length) % lista.length; carrega(i); trilho.scrollTo({ left: i * trilho.clientWidth, behavior: suave && ajustes.movimento !== "menos" ? "smooth" : "auto" }); atualiza(); };
+    let espera = null;
+    trilho.addEventListener("scroll", () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { const k = Math.round(trilho.scrollLeft / trilho.clientWidth); if (k !== i) { i = k; atualiza(); reinicia(); div.querySelector('.dica').hidden = true; } }, 80);
+    }, { passive: true });
+    trilho.addEventListener("keydown", e => { if (e.key === "ArrowRight") vai(i + 1); if (e.key === "ArrowLeft") vai(i - 1); if (e.key === "Enter") location.hash = "#/planta/" + lista[i].id; });
+    const reinicia = () => { clearInterval(relogioSlides); if (sozinho) relogioSlides = setInterval(() => vai(i + 1), 10000); };
     div.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.ficha) { location.hash = "#/planta/" + b.dataset.ficha; return; }
       const c = b.dataset.c;
-      if (c === "sair") { fechaCamadas(); history.length > 1 ? history.back() : (location.hash = "#/"); return; }
-      if (c === "ant") passo(-1); if (c === "prox") passo(1);
-      if (c === "pausa") { tocando = !tocando; b.innerHTML = tocando ? `${svg("pausa")} <span>Pausar</span>` : `${svg("tocar")} <span>Continuar</span>`; }
+      if (c === "sair") { posCont = i; fechaCamadas(); history.length > 1 ? history.back() : (location.hash = "#/"); return; }
+      if (c === "ficha") { location.hash = "#/planta/" + lista[i].id; return; }
+      if (c === "ant") vai(i - 1); if (c === "prox") vai(i + 1);
+      if (c === "sozinho") { sozinho = !sozinho; b.setAttribute("aria-pressed", sozinho); b.innerHTML = sozinho ? `${svg("pausa")} <span>Parar</span>` : `${svg("tocar")} <span>Passar sozinho</span>`; }
       reinicia();
     });
+    window.addEventListener("resize", () => { if (camada === div) trilho.scrollTo({ left: i * trilho.clientWidth }); });
     document.body.appendChild(div); document.body.style.overflow = "hidden"; camada = div;
-    mostra(); reinicia(); div.querySelector('[data-c="pausa"]').focus();
+    requestAnimationFrame(() => vai(i, false));
   }
 
   document.addEventListener("keydown", e => { if (e.key === "Escape" && camada) { const era = camada.classList.contains("contemplar"); fechaCamadas(); if (era) history.back(); } });
