@@ -48,6 +48,9 @@ window.IMAGENS = {
 "ano": "",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3A%28Jabuticaba%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg",
+"z": "img/jabuticaba-z.webp",
+"zw": 1920,
+"zh": 1296,
 "autor": "Autor desconhecido"
 },
 "goiaba": {
@@ -72,6 +75,9 @@ window.IMAGENS = {
 "ano": "1885",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AIllustration_Quercus_robur0.jpg",
+"z": "img/carvalho-z.webp",
+"zw": 1745,
+"zh": 2800,
 "autor": "Otto Wilhelm Thomé, Flora von Deutschland"
 },
 "louro": {
@@ -84,6 +90,9 @@ window.IMAGENS = {
 "ano": "1887",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_1%29_BHL303564.jpg",
+"z": "img/louro-z.webp",
+"zw": 1920,
+"zh": 2731,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "pinheiro": {
@@ -120,6 +129,9 @@ window.IMAGENS = {
 "ano": "1887",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_60%29_BHL303684.jpg",
+"z": "img/lavanda-z.webp",
+"zw": 1920,
+"zh": 2768,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "oliveira": {
@@ -144,6 +156,9 @@ window.IMAGENS = {
 "ano": "1887",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_79_II%29_BHL303724.jpg",
+"z": "img/quina-z.webp",
+"zw": 1920,
+"zh": 2608,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "catleia": {
@@ -156,6 +171,9 @@ window.IMAGENS = {
 "ano": "1846",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AEdwards%27s_botanical_register_%28Plate_35%29_%288409047180%29.jpg",
+"z": "img/catleia-z.webp",
+"zw": 1692,
+"zh": 2800,
 "autor": "Edwards's Botanical Register"
 },
 "cafe": {
@@ -204,6 +222,9 @@ window.IMAGENS = {
 "ano": "1897",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AAchillea_millefolium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-149.jpg",
+"z": "img/milfolhas-z.webp",
+"zw": 2157,
+"zh": 2800,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "baoba": {
@@ -216,6 +237,9 @@ window.IMAGENS = {
 "ano": "1763",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AAdanson%2C_gravure_du_baobab_%28Adansonia_digitata%29_01.jpg",
+"z": "img/baoba-z.webp",
+"zw": 1920,
+"zh": 2604,
 "autor": "Michel Adanson"
 },
 "girassol": {
@@ -228,6 +252,9 @@ window.IMAGENS = {
 "ano": "1649",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AGc4_helianthus_annuus.jpg",
+"z": "img/girassol-z.webp",
+"zw": 1920,
+"zh": 2617,
 "autor": "Hans Simon Holtzbecker, Códice de Gottorf"
 },
 "papoula": {
@@ -264,6 +291,9 @@ window.IMAGENS = {
 "ano": "1862",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AAgave_americana_-_Revue_horticole_-_1862_-_vol._34.jpg",
+"z": "img/agave-z.webp",
+"zw": 1778,
+"zh": 2800,
 "autor": "Revue horticole"
 },
 "melocacto": {
@@ -276,6 +306,9 @@ window.IMAGENS = {
 "ano": "1831",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%28Plate_3090%29_%288411500588%29.jpg",
+"z": "img/melocacto-z.webp",
+"zw": 1607,
+"zh": 2800,
 "autor": "Curtis's Botanical Magazine"
 },
 "saxifraga": {
@@ -300,6 +333,9 @@ window.IMAGENS = {
 "ano": "1897",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFavourite_flowers_of_garden_and_greenhouse_%2810593803773%29.jpg",
+"z": "img/primula-z.webp",
+"zw": 1756,
+"zh": 2800,
 "autor": "Favourite Flowers of Garden and Greenhouse"
 },
 "frailejon": {
@@ -324,6 +360,9 @@ window.IMAGENS = {
 "ano": "1879",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ADie_Alpenpflanzen_nach_der_Natur_gemalt_%28Page_48%29_%287215984782%29.jpg",
+"z": "img/edelvais-z.webp",
+"zw": 1920,
+"zh": 2560,
 "autor": "Joseph Seboth, Die Alpenpflanzen"
 },
 "rododendro": {
@@ -336,6 +375,9 @@ window.IMAGENS = {
 "ano": "1882",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AAtlas_der_Alpenflora_%2810192548323%29.jpg",
+"z": "img/rododendro-z.webp",
+"zw": 1840,
+"zh": 2800,
 "autor": "Anton Hartinger, Atlas der Alpenflora"
 },
 "vitoriaregia": {
@@ -360,6 +402,9 @@ window.IMAGENS = {
 "ano": "",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ANepenthes_albomarginata%2C_Nepenthes_rafflesiana_%26_Nepenthes_sanguinea_-_Flore_des_serres_et_des_jardin_de_l%E2%80%99Europe_%281845%29.jpg",
+"z": "img/nepenthes-z.webp",
+"zw": 1920,
+"zh": 2634,
 "autor": "Louis van Houtte, Flore des serres"
 },
 "mangue": {
@@ -384,6 +429,9 @@ window.IMAGENS = {
 "ano": "1807",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ANew_illustration_of_the_sexual_system_of_Carolus_von_Linnaeus_BHL307094.jpg",
+"z": "img/lotus-z.webp",
+"zw": 1920,
+"zh": 2504,
 "autor": "Robert John Thornton, The Temple of Flora"
 },
 "buriti": {
@@ -444,6 +492,9 @@ window.IMAGENS = {
 "ano": "1882",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACalluna_vulgaris_Atlas_Alpenflora.jpg",
+"z": "img/urze-z.webp",
+"zw": 1784,
+"zh": 2800,
 "autor": "Anton Hartinger, Atlas der Alpenflora"
 },
 "saguaro": {
@@ -456,6 +507,9 @@ window.IMAGENS = {
 "ano": "1920",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AThe_Cactaceae_%28Plate_XXII%29_%287979559658%29.jpg",
+"z": "img/saguaro-z.webp",
+"zw": 1920,
+"zh": 2507,
 "autor": "Britton e Rose, The Cactaceae"
 },
 "babosa": {
@@ -468,6 +522,9 @@ window.IMAGENS = {
 "ano": "1649",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AGc11_aloe.jpg",
+"z": "img/babosa-z.webp",
+"zw": 1920,
+"zh": 2563,
 "autor": "Hans Simon Holtzbecker, Códice de Gottorf"
 },
 "milho": {
@@ -492,6 +549,9 @@ window.IMAGENS = {
 "ano": "1880",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AOryza_sativa_Blanco1.102-cropped.jpg",
+"z": "img/arroz-z.webp",
+"zw": 1759,
+"zh": 2800,
 "autor": "Francisco Manuel Blanco, Flora de Filipinas"
 },
 "dentedeleao": {
@@ -516,6 +576,9 @@ window.IMAGENS = {
 "ano": "1890",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_169%29_%288232812838%29.jpg",
+"z": "img/cana-z.webp",
+"zw": 1920,
+"zh": 2629,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "tomate": {
@@ -528,6 +591,9 @@ window.IMAGENS = {
 "ano": "1649",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AGc5_tomatoes.jpg",
+"z": "img/tomate-z.webp",
+"zw": 1920,
+"zh": 2606,
 "autor": "Hans Simon Holtzbecker, Códice de Gottorf"
 },
 "cha": {
@@ -540,6 +606,9 @@ window.IMAGENS = {
 "ano": "1890",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_136%29_%288231734373%29.jpg",
+"z": "img/cha-z.webp",
+"zw": 1920,
+"zh": 2648,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "cica": {
@@ -564,6 +633,9 @@ window.IMAGENS = {
 "ano": "1863",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AEquisetum_species_%2802%29.jpg",
+"z": "img/cavalinha-z.webp",
+"zw": 1920,
+"zh": 2091,
 "autor": "Sowerby and Johnson"
 },
 "samambaia": {
@@ -576,6 +648,9 @@ window.IMAGENS = {
 "ano": "1904",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AHaeckel_Filicinae_92.jpg",
+"z": "img/samambaia-z.webp",
+"zw": 1920,
+"zh": 2695,
 "autor": "Ernst Haeckel, Kunstformen der Natur"
 },
 "musgo": {
@@ -588,6 +663,9 @@ window.IMAGENS = {
 "ano": "1904",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AHaeckel_Muscinae.jpg",
+"z": "img/musgo-z.webp",
+"zw": 1920,
+"zh": 2685,
 "autor": "Ernst Haeckel, Kunstformen der Natur"
 },
 "lepidodendro": {
@@ -613,6 +691,9 @@ window.IMAGENS = {
 "ano": "1840",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AEdwards%27s_botanical_register_%28Plate_52%29_%288387223380%29.jpg",
+"z": "img/maracuja-z.webp",
+"zw": 1713,
+"zh": 2800,
 "autor": "Edwards's Botanical Register"
 },
 "pequi": {
@@ -625,6 +706,9 @@ window.IMAGENS = {
 "ano": "1895",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACaryocar_nuciferum_%28Flora_brasiliensis%29.png",
+"z": "img/pequi-z.webp",
+"zw": 1920,
+"zh": 2421,
 "autor": "Carl Friedrich Philipp von Martius \nAugust Wilhelm Eichler\n\nIgnaz Urba",
 "legenda": "Na prancha, o pequiá (Caryocar nuciferum), parente próximo do pequi"
 },
@@ -638,6 +722,9 @@ window.IMAGENS = {
 "ano": "1904",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AHaeckel_Filicinae.jpg",
+"z": "img/samambaia2-z.webp",
+"zw": 1920,
+"zh": 2655,
 "autor": "Ernst Haeckel, Kunstformen der Natur"
 },
 "amb-florestas": {
@@ -722,6 +809,9 @@ window.IMAGENS = {
 "ano": "1870",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AGinkgo_biloba_SZ136.png",
+"z": "img/ginkgo-z.webp",
+"zw": 1920,
+"zh": 2568,
 "autor": "Siebold e Zuccarini, Flora Japonica"
 },
 "genciana": {
@@ -734,6 +824,9 @@ window.IMAGENS = {
 "ano": "1885",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AIllustration_Gentiana_acaulis.jpg",
+"z": "img/genciana-z.webp",
+"zw": 1920,
+"zh": 2789,
 "autor": "Otto Wilhelm Thomé, Flora von Deutschland"
 },
 "papiro": {
