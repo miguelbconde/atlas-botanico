@@ -24,6 +24,9 @@ window.IMAGENS = {
 "ano": "1827",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFlore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%289920232905%29.jpg",
+"z": "img/sumauma-z.webp",
+"zw": 1660,
+"zh": 2800,
 "autor": "Jean-Théodore Descourtilz, Flore médicale des Antilles"
 },
 "paubrasil": {
@@ -36,6 +39,9 @@ window.IMAGENS = {
 "ano": "1891",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACaesalpinia_echinata_Taub95.png",
+"z": "img/paubrasil-z.webp",
+"zw": 1920,
+"zh": 1170,
 "autor": "Paul Taubert, Die natürlichen Pflanzenfamilien"
 },
 "jabuticaba": {
@@ -105,6 +111,9 @@ window.IMAGENS = {
 "ano": "1903",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3APinus_sylvestris_-_Prof._Dr._Thom%C3%A9%E2%80%99s_Flora_von_Deutschland_%28Pl._26%29_%287845261948%29_-_clean.jpg",
+"z": "img/pinheiro-z.webp",
+"zw": 1808,
+"zh": 2800,
 "autor": "Otto Wilhelm Thomé, Flora von Deutschland"
 },
 "alecrim": {
@@ -117,6 +126,9 @@ window.IMAGENS = {
 "ano": "1890",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_122%29_%288231727669%29.jpg",
+"z": "img/alecrim-z.webp",
+"zw": 1920,
+"zh": 2687,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "lavanda": {
@@ -186,6 +198,9 @@ window.IMAGENS = {
 "ano": "1829",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFlore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%2810559227043%29.jpg",
+"z": "img/cafe-z.webp",
+"zw": 1654,
+"zh": 2800,
 "autor": "Jean-Théodore Descourtilz, Flore médicale des Antilles"
 },
 "seringueira": {
@@ -210,6 +225,9 @@ window.IMAGENS = {
 "ano": "1827",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFlore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%28Pl._204%29_%288182109310%29.jpg",
+"z": "img/ipe-z.webp",
+"zw": 1719,
+"zh": 2800,
 "autor": "Jean-Théodore Descourtilz, Flore médicale des Antilles"
 },
 "milfolhas": {
@@ -267,6 +285,9 @@ window.IMAGENS = {
 "ano": "1888",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AVl%C4%8D%C3%AD_m%C3%A1k_a_hlav%C3%A1%C4%8Dek_letn%C3%AD_%E2%80%93_Jenny_Schermaulov%C3%A9_1888.jpg",
+"z": "img/papoula-z.webp",
+"zw": 1918,
+"zh": 2800,
 "autor": "Jenny Schermaul"
 },
 "welwitschia": {
@@ -321,6 +342,9 @@ window.IMAGENS = {
 "ano": "1796",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AThe_Botanical_Magazine%2C_Plate_351_%28Volume_10%2C_1796%29.png",
+"z": "img/saxifraga-z.webp",
+"zw": 1546,
+"zh": 2800,
 "autor": "William Curtis"
 },
 "primula": {
@@ -417,6 +441,9 @@ window.IMAGENS = {
 "ano": "1821",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFlore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%28Pl._10%29_BHL2955896.jpg",
+"z": "img/mangue-z.webp",
+"zw": 1657,
+"zh": 2800,
 "autor": "Jean-Théodore Descourtilz, Flore médicale des Antilles"
 },
 "lotus": {
@@ -444,6 +471,9 @@ window.IMAGENS = {
 "ano": "1901",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3APSM_V60_D411_Mirity_palm_of_the_amazons_mauritia_flexuosa.png",
+"z": "img/buriti-z.webp",
+"zw": 1644,
+"zh": 2800,
 "autor": "Popular Science Monthly"
 },
 "banana": {
@@ -468,6 +498,9 @@ window.IMAGENS = {
 "ano": "1824",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AA_description_of_the_genus_Pinus_%28Tab._5%29_%287797198618%29.jpg",
+"z": "img/araucaria-z.webp",
+"zw": 1920,
+"zh": 2413,
 "autor": "Ferdinand Bauer, A description of the genus Pinus"
 },
 "lineia": {
@@ -480,6 +513,9 @@ window.IMAGENS = {
 "ano": "1796",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ALinnaea_borealis_Sturm12046.jpg",
+"z": "img/lineia-z.webp",
+"zw": 1869,
+"zh": 2800,
 "autor": "Jacob Sturm, Deutschlands Flora"
 },
 "urze": {
@@ -564,6 +600,9 @@ window.IMAGENS = {
 "ano": "1852",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ALeotodon_Taraxacum-Flora_Homoeopathica-62-2_255.png",
+"z": "img/dentedeleao-z.webp",
+"zw": 1760,
+"zh": 2800,
 "autor": "Edward Hamilton"
 },
 "cana": {
@@ -621,6 +660,9 @@ window.IMAGENS = {
 "ano": "1830",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%288294306742%29.jpg",
+"z": "img/cica-z.webp",
+"zw": 1609,
+"zh": 2800,
 "autor": "Curtis's Botanical Magazine"
 },
 "cavalinha": {
@@ -863,6 +905,9 @@ window.IMAGENS = {
 "ano": "1816",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ALouise_van_Panhuys%2C_bittere_giftige_maniok_%28cassava%29%2C_1816.jpg",
+"z": "img/mandioca-z.webp",
+"zw": 1920,
+"zh": 2660,
 "autor": "Louise von Panhuys"
 },
 "magnolia": {
@@ -887,6 +932,9 @@ window.IMAGENS = {
 "ano": "",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AIllustration_Opuntia_vulgaris0_clean.jpg",
+"z": "img/figoindia-z.webp",
+"zw": 1756,
+"zh": 2800,
 "autor": "Otto Wilhelm Thomé, Flora von Deutschland"
 }
 };
