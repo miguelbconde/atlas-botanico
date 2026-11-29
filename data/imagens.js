@@ -69,6 +69,9 @@ window.IMAGENS = {
 "ano": "1822",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AFlore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%28Pl._72%29_%288203049326%29.jpg",
+"z": "img/goiaba-z.webp",
+"zw": 1693,
+"zh": 2800,
 "autor": "Jean-Théodore Descourtilz, Flore médicale des Antilles"
 },
 "carvalho": {
@@ -156,6 +159,9 @@ window.IMAGENS = {
 "ano": "1819",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ANAS-087_Olea_europaea.png",
+"z": "img/oliveira-z.webp",
+"zw": 1712,
+"zh": 2800,
 "autor": "François André Michaux, North American Sylva"
 },
 "quina": {
@@ -300,6 +306,9 @@ window.IMAGENS = {
 "ano": "1863",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%288272606790%29.jpg",
+"z": "img/welwitschia-z.webp",
+"zw": 1920,
+"zh": 2336,
 "autor": "Curtis's Botanical Magazine"
 },
 "agave": {
@@ -372,6 +381,9 @@ window.IMAGENS = {
 "ano": "1849",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%28Tab._4480%29_%288411716222%29.jpg",
+"z": "img/frailejon-z.webp",
+"zw": 1657,
+"zh": 2800,
 "autor": "Curtis's Botanical Magazine"
 },
 "edelvais": {
@@ -414,6 +426,9 @@ window.IMAGENS = {
 "ano": "1847",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_Botanical_Magazine%2C_Plate_4277_%28Volume_73%2C_1847%29%2C_reduced.jpg",
+"z": "img/vitoriaregia-z.webp",
+"zw": 1920,
+"zh": 2212,
 "autor": "Walter Hood Fitch, Curtis's Botanical Magazine"
 },
 "nepenthes": {
@@ -486,6 +501,9 @@ window.IMAGENS = {
 "ano": "1705",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ABanana_Maria_Sibylla_Merian_1705_plate_XII.png",
+"z": "img/banana-z.webp",
+"zw": 1839,
+"zh": 2800,
 "autor": "Maria Sibylla Merian"
 },
 "araucaria": {
@@ -720,6 +738,9 @@ window.IMAGENS = {
 "ano": "1885",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AMeyers_b15_s0272b.jpg",
+"z": "img/lepidodendro-z.webp",
+"zw": 1736,
+"zh": 2800,
 "autor": "Meyers Konversations-Lexikon",
 "legenda": "Reconstituição de uma floresta do período Carbonífero"
 },
@@ -881,6 +902,9 @@ window.IMAGENS = {
 "ano": "1911",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AEB1911_Papyrus.jpg",
+"z": "img/papiro-z.webp",
+"zw": 1920,
+"zh": 2094,
 "autor": "Autor desconhecido"
 },
 "drosera": {
@@ -893,6 +917,9 @@ window.IMAGENS = {
 "ano": "1796",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3ADrosera_spp_Sturm06052.jpg",
+"z": "img/drosera-z.webp",
+"zw": 1869,
+"zh": 2800,
 "autor": "Jacob Sturm, Deutschlands Flora"
 },
 "mandioca": {
@@ -920,6 +947,9 @@ window.IMAGENS = {
 "ano": "1897",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AEllen_Thayer_Fisher_1861%E2%80%931897_Magnolia_grandiflora.jpg",
+"z": "img/magnolia-z.webp",
+"zw": 1920,
+"zh": 2688,
 "autor": "Ellen Thayer Fisher"
 },
 "figoindia": {
