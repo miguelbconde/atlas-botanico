@@ -9,6 +9,9 @@ window.IMAGENS = {
 "ano": "1890",
 "licenca": "Domínio público",
 "fonte": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_157_II%29_%288232806778%29.jpg",
+"z": "img/cacau-z.webp",
+"zw": 1920,
+"zh": 2767,
 "autor": "Franz Eugen Köhler, Medizinal-Pflanzen"
 },
 "sumauma": {

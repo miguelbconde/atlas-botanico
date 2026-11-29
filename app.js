@@ -144,7 +144,7 @@
         <header class="cabeca-planta"><h1>${esc(p.nome)}</h1><div class="cientifico">${esc(p.cientifico)}</div></header>
         <div class="linha-botoes">
           <button class="botao favorita" data-fav="${p.id}" aria-pressed="${fav}">${svg("coracao")} <span>${fav ? "Está nas favoritas" : "Guardar nas favoritas"}</span></button>
-          <button class="botao" data-lupa="${p.id}">${svg("lupa")} Ver a ilustração maior</button>
+          <button class="botao" data-lupa="${p.id}">${svg("lupa")} Ampliar a ilustração</button>
         </div>
         <p class="resumo">${esc(p.resumo)}</p>
         <p class="onde">${svg("pino")} <span>${esc(p.onde)}. <a href="#/ambiente/${a.id}">Ambiente: ${esc(a.nome.toLowerCase())}</a></span></p>
@@ -224,7 +224,7 @@
     const partes = location.hash.replace(/^#\/?/, "").split("/");
     const nome = partes[0] || "inicio";
     if (nome === "contemplar") { abreContemplar(); return; }
-    fechaCamadas();
+    fechaCamadas(); fechaLupa();
     const t = (telas[nome] || telas.inicio)(partes[1]);
     main.innerHTML = t.html;
     main.style.setProperty("--cor", t.cor || "var(--anil)");
@@ -268,24 +268,95 @@
   /* ---------- lupa ---------- */
   let camada = null;
   function fechaCamadas() { if (camada) { camada.remove(); camada = null; document.body.style.overflow = ""; clearInterval(relogioSlides); } }
+  /* lupa: aproximar com dois dedos, roda do mouse ou botões; arrastar com um dedo */
+  let lupaAberta = null;
+  function fechaLupa() { if (lupaAberta) { lupaAberta.remove(); lupaAberta = null; if (!camada) document.body.style.overflow = ""; } }
   function abreLupa(id) {
     const p = pl(id), im = IMG[id]; if (!im) return;
-    let zoom = 1;
+    fechaLupa();
     const div = document.createElement("div");
     div.className = "lupa"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Ilustração ampliada de " + p.nome);
-    div.innerHTML = `<div class="area"><img src="${im.g}" alt="Ilustração botânica de ${esc(p.nome)}"></div>
-      <div class="controles"><button class="botao" data-z="-">${svg("menos")} Diminuir</button>
-      <button class="botao" data-z="+">${svg("mais")} Aumentar</button>
-      <button class="botao cheio" data-z="x">${svg("fechar")} Fechar</button></div>`;
-    const img = div.querySelector("img");
-    const ajusta = () => { const area = div.querySelector(".area"); const base = Math.min(area.clientWidth, area.clientHeight * im.gw / im.gh); img.style.width = Math.round(base * zoom) + "px"; };
+    div.innerHTML = `<div class="lupa-topo"><div><strong>${esc(p.nome)}</strong><span class="nota dica-lupa">Afaste dois dedos para aproximar. Arraste com um dedo.</span></div>
+        <button class="botao cheio" data-z="x">${svg("fechar")} Fechar</button></div>
+      <div class="area"><img src="${im.z || im.g}" alt="Ilustração botânica de ${esc(p.nome)}" draggable="false"></div>
+      <div class="controles"><button class="botao" data-z="-" aria-label="Afastar">${svg("menos")}</button>
+        <button class="botao" data-z="0">Ver inteira</button>
+        <button class="botao" data-z="+" aria-label="Aproximar">${svg("mais")}</button></div>`;
+    document.body.appendChild(div); document.body.style.overflow = "hidden"; lupaAberta = div;
+    const area = div.querySelector(".area"), img = div.querySelector("img"), dica = div.querySelector(".dica-lupa");
+    const W = im.zw || im.gw, H = im.zh || im.gh;
+    let base = 1, s = 1, x = 0, y = 0;            // s = aproximação (1 = imagem inteira na tela)
+    const MAX = 6;
+    function medeBase() { base = Math.min(area.clientWidth / W, area.clientHeight / H); }
+    function limita() {
+      const w = W * base * s, h = H * base * s, aw = area.clientWidth, ah = area.clientHeight;
+      x = w <= aw ? (aw - w) / 2 : Math.min(0, Math.max(aw - w, x));
+      y = h <= ah ? (ah - h) / 2 : Math.min(0, Math.max(ah - h, y));
+    }
+    function desenha(suave) {
+      limita();
+      img.style.transition = suave && ajustes.movimento !== "menos" ? "transform .25s ease" : "none";
+      img.style.transform = `translate(${x}px,${y}px) scale(${base * s})`;
+    }
+    function zoomEm(novo, cx, cy, suave) {   // cx, cy: ponto da tela que fica parado
+      novo = Math.min(MAX, Math.max(1, novo));
+      const k = novo / s; x = cx - (cx - x) * k; y = cy - (cy - y) * k; s = novo; desenha(suave);
+      if (s > 1) dica.hidden = true;
+    }
+    const centro = () => [area.clientWidth / 2, area.clientHeight / 2];
+    img.style.width = W + "px"; img.style.height = H + "px";
+    medeBase(); desenha(false);
+
+    /* toques e mouse */
+    const pts = new Map(); let ini = null, ultimoToque = 0;
+    const pos = e => { const r = area.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    area.addEventListener("pointerdown", e => {
+      area.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e));
+      if (pts.size === 1) {
+        const agora = Date.now(), [px, py] = pos(e);
+        if (agora - ultimoToque < 300) { zoomEm(s > 1.2 ? 1 : 2.5, px, py, true); ultimoToque = 0; return; }
+        ultimoToque = agora;
+      }
+      ini = { s, x, y, pts: [...pts.values()].map(v => [...v]) };
+    });
+    area.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, pos(e));
+      const atuais = [...pts.values()];
+      if (atuais.length === 1 && ini && ini.pts.length === 1) {
+        x = ini.x + atuais[0][0] - ini.pts[0][0]; y = ini.y + atuais[0][1] - ini.pts[0][1]; desenha(false);
+      } else if (atuais.length >= 2 && ini && ini.pts.length >= 2) {
+        const d0 = Math.hypot(ini.pts[0][0] - ini.pts[1][0], ini.pts[0][1] - ini.pts[1][1]);
+        const d1 = Math.hypot(atuais[0][0] - atuais[1][0], atuais[0][1] - atuais[1][1]);
+        const m0 = [(ini.pts[0][0] + ini.pts[1][0]) / 2, (ini.pts[0][1] + ini.pts[1][1]) / 2];
+        const m1 = [(atuais[0][0] + atuais[1][0]) / 2, (atuais[0][1] + atuais[1][1]) / 2];
+        const novo = Math.min(MAX, Math.max(1, ini.s * d1 / d0)), k = novo / ini.s;
+        s = novo; x = m1[0] - (m0[0] - ini.x) * k; y = m1[1] - (m0[1] - ini.y) * k; desenha(false);
+        if (s > 1) dica.hidden = true;
+      }
+    });
+    const solta = e => { pts.delete(e.pointerId); ini = { s, x, y, pts: [...pts.values()].map(v => [...v]) }; };
+    area.addEventListener("pointerup", solta); area.addEventListener("pointercancel", solta);
+    area.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = pos(e); zoomEm(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), px, py, false); }, { passive: false });
+
+    /* botões e teclado */
     div.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return; ev.stopPropagation();
-      if (b.dataset.z === "+") zoom = Math.min(zoom * 1.5, 5); else if (b.dataset.z === "-") zoom = Math.max(zoom / 1.5, 1); else { fechaCamadas(); return; }
-      ajusta();
+      const [cx, cy] = centro();
+      if (b.dataset.z === "+") zoomEm(s * 1.6, cx, cy, true);
+      else if (b.dataset.z === "-") zoomEm(s / 1.6, cx, cy, true);
+      else if (b.dataset.z === "0") zoomEm(1, cx, cy, true);
+      else if (b.dataset.z === "x") fechaLupa();
     });
-    document.body.appendChild(div); document.body.style.overflow = "hidden"; camada = div;
-    requestAnimationFrame(ajusta); div.querySelector('[data-z="x"]').focus();
+    div.addEventListener("keydown", e => {
+      const passo = 80, [cx, cy] = centro();
+      if (e.key === "+" || e.key === "=") zoomEm(s * 1.4, cx, cy, true);
+      else if (e.key === "-") zoomEm(s / 1.4, cx, cy, true);
+      else if (e.key.startsWith("Arrow")) { x += e.key === "ArrowLeft" ? passo : e.key === "ArrowRight" ? -passo : 0; y += e.key === "ArrowUp" ? passo : e.key === "ArrowDown" ? -passo : 0; desenha(true); e.preventDefault(); }
+    });
+    const aoMudar = () => { if (lupaAberta !== div) return window.removeEventListener("resize", aoMudar); const r = s; medeBase(); s = r; desenha(false); };
+    window.addEventListener("resize", aoMudar);
+    div.querySelector('[data-z="x"]').focus();
   }
 
   /* ---------- contemplar: passar as pranchas com o dedo ---------- */
@@ -304,7 +375,8 @@
           <img src="${k === i ? IMG[p.id].g : ""}" data-src="${IMG[p.id].g}" alt="Ilustração botânica de ${esc(p.nome)}" width="${IMG[p.id].gw}" height="${IMG[p.id].gh}"></button></figure>`).join("")}</div>
       <div class="legenda"></div>
       <div class="controles"><button class="botao" data-c="ant" aria-label="Prancha anterior">${svg("voltar")}</button>
-        <button class="botao" data-c="ficha">${svg("folhas")} Ver a ficha</button>
+        <button class="botao" data-c="ficha">${svg("folhas")} Ficha</button>
+        <button class="botao" data-c="lupa">${svg("lupa")} Ampliar</button>
         <button class="botao" data-c="prox" aria-label="Próxima prancha">${svg("seguir")}</button></div>
       <div class="controles baixo"><button class="botao discreto" data-c="sozinho" aria-pressed="false">${svg("tocar")} <span>Passar sozinho</span></button></div>`;
     const trilho = div.querySelector(".trilho"), leg = div.querySelector(".legenda"), cont = div.querySelector(".contador");
@@ -330,6 +402,7 @@
       const c = b.dataset.c;
       if (c === "sair") { posCont = i; fechaCamadas(); history.length > 1 ? history.back() : (location.hash = "#/"); return; }
       if (c === "ficha") { location.hash = "#/planta/" + lista[i].id; return; }
+      if (c === "lupa") { sozinho && b.closest(".contemplar").querySelector('[data-c="sozinho"]').click(); abreLupa(lista[i].id); return; }
       if (c === "ant") vai(i - 1); if (c === "prox") vai(i + 1);
       if (c === "sozinho") { sozinho = !sozinho; b.setAttribute("aria-pressed", sozinho); b.innerHTML = sozinho ? `${svg("pausa")} <span>Parar</span>` : `${svg("tocar")} <span>Passar sozinho</span>`; }
       reinicia();
@@ -339,7 +412,7 @@
     requestAnimationFrame(() => vai(i, false));
   }
 
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && camada) { const era = camada.classList.contains("contemplar"); fechaCamadas(); if (era) history.back(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && lupaAberta) { fechaLupa(); return; } if (e.key === "Escape" && camada) { const era = camada.classList.contains("contemplar"); fechaCamadas(); if (era) history.back(); } });
 
   /* ---------- instalação e offline ---------- */
   let eventoInstalar = null, instalavel = false;
