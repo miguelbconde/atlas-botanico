@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-letra="normal" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas Botânico</title>
+<meta name="description" content="Um atlas das plantas do mundo, em português, com pranchas botânicas antigas. Feito para ler com calma.">
+<meta name="theme-color" content="#e9ede4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atlas Botânico">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>try{var a=JSON.parse(localStorage.getItem("atlasbot:ajustes")||"{}");if(a.letra)document.documentElement.dataset.letra=a.letra;if(a.tema)document.documentElement.dataset.tema=a.tema;}catch(e){}</script>
+</head>
+<body>
+<a class="sr" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"/><path d="M12 15c-3 0-5.5-2-6-5 3 0 5.5 2 6 5zM12 12c3 0 5.5-2 6-5-3 0-5.5 2-6 5z"/><path d="M12 8c-1.6-1.3-1.8-3.2-.8-4.6 1.6 1.2 1.8 3.2.8 4.6z"/></svg>Atlas Botânico</a>
+  <a class="botao" href="#/ajustes" aria-label="Ajustes: tamanho da letra e cores"><span aria-hidden="true" style="font-family:var(--serif);font-size:1.15rem">Aa</span> <span class="rotulo">Letra</span></a>
+</header>
+<main id="conteudo" tabindex="-1"></main>
+<nav class="nav" aria-label="Navegação principal"><ul>
+  <li><a href="#/" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a></li>
+  <li><a href="#/ambientes" data-nav="ambientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l6-8 4 5 3-3 7 6z"/><circle cx="17" cy="6" r="2.5"/></svg>Ambientes</a></li>
+  <li><a href="#/todas" data-nav="todas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c4-5 8-8 11-10"/></svg>Plantas</a></li>
+  <li><a href="#/favoritas" data-nav="favoritas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>Favoritas</a></li>
+</ul></nav>
+<script src="data/conteudo.js"></script>
+<script src="data/imagens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
