@@ -10,30 +10,30 @@ arqs.sort()
 h = hashlib.sha1()
 for p in arqs: h.update(open(os.path.join(app, p), "rb").read())
 ver = h.hexdigest()[:10]
-essenciais = [p for p in arqs if not p.startswith("img/") and not p.startswith(".")]
-imagens = [p for p in arqs if p.startswith("img/") and p.startswith("img/b/") and p.endswith("-p.webp")]  # miniaturas e paisagens; pranchas grandes são guardadas quando abertas
+essenciais = [p for p in arqs if not p.startswith("img/") and not p.startswith(".") and p != "data/arquivos-img.js"]
+imagens = [p for p in arqs if p.startswith("img/")]
+# lista de todas as imagens, que a página baixa aos poucos para um cache próprio (não versionado)
+open(os.path.join(app, "data/arquivos-img.js"), "w").write("window.ARQ_IMG=" + json.dumps(imagens, separators=(",", ":")) + ";\n")
+essenciais.append("data/arquivos-img.js")
 sw = f"""/* Atlas Botânico — funciona sem internet depois da primeira visita */
 const VERSAO = "atlasbot-{ver}";
+const IMGCACHE = "atlasbot-img";
 const ESSENCIAIS = {json.dumps(["./"] + essenciais)};
-const IMAGENS = {json.dumps(imagens)};
 self.addEventListener("install", e => {{
-  e.waitUntil(caches.open(VERSAO).then(async c => {{
-    await c.addAll(ESSENCIAIS);
-    // imagens em pequenos lotes, sem travar a instalação se uma falhar
-    for (let i = 0; i < IMAGENS.length; i += 8)
-      await Promise.all(IMAGENS.slice(i, i + 8).map(u => c.add(u).catch(() => {{}})));
-  }}).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ESSENCIAIS)).then(() => self.skipWaiting()));
 }});
 self.addEventListener("activate", e => {{
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO && k !== IMGCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 }});
 self.addEventListener("fetch", e => {{
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin) return;
+  const ehImg = url.pathname.includes("/img/");
   e.respondWith(caches.match(req, {{ ignoreSearch: true }}).then(r => r || fetch(req).then(resp => {{
-    if (resp.ok) {{ const cp = resp.clone(); caches.open(VERSAO).then(c => c.put(req, cp)); }}
+    if (resp.ok) {{ const cp = resp.clone(); caches.open(ehImg ? IMGCACHE : VERSAO).then(c => c.put(req, cp)); }}
     return resp;
-  }}).catch(() => caches.match("./"))));
+  }}).catch(() => ehImg ? Response.error() : caches.match("./"))));
 }});
 """
 open(os.path.join(app, "sw.js"), "w").write(sw)

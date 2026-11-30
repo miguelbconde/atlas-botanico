@@ -252,3 +252,11 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .mais-filtros summary{cursor:pointer;font-weight:700;color:var(--anil);min-height:2.8rem;display:flex;align-items:center}
 .mais-filtros .filtros{margin-top:.4rem}
 .titulo-ambiente h1{font-size:clamp(1.55rem,6.2vw,2.1rem);hyphens:manual;-webkit-hyphens:manual}
+
+/* Conservação (IUCN) e Wikipédia */
+.selo-iucn{display:inline-block;padding:.1em .55em;border-radius:.4em;font-weight:600;background:#dfe9d8;color:#24401f;margin-right:.25em}
+.iucn-NT,.iucn-DD{background:#efe7c9;color:#4d3f0c}
+.iucn-VU{background:#f3dcbf;color:#5a3006}
+.iucn-EN,.iucn-CR,.iucn-EW{background:#f1cfc9;color:#5e1a10}
+.bloco.wiki p:first-of-type{line-height:1.6}
+[data-tema="escuro"] .selo-iucn{filter:brightness(.85)}

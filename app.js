@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  const WIKI = window.WIKI || {};
+  const IUCN = { LC: ["Pouco preocupante", "Não corre risco no momento."], DD: ["Dados insuficientes", "Ainda não se sabe o bastante para avaliar."], NT: ["Quase ameaçada", "Pode correr risco em breve."], VU: ["Vulnerável", "Corre risco de desaparecer da natureza."], EN: ["Em perigo", "Corre alto risco de desaparecer da natureza."], CR: ["Criticamente em perigo", "Está perto de desaparecer da natureza."], EW: ["Extinta na natureza", "Hoje só sobrevive cultivada."] };
   const B = window.BIOMAS, CAT = window.CATALOGO, FICHAS = window.PLANTAS, H = window.HISTORIA, IMG = window.IMAGENS || {};
   const $ = (s, r = document) => r.querySelector(s);
   const main = $("#conteudo");
@@ -183,6 +185,7 @@
       const ant = mesmaFam.length > 1 ? mesmaFam[(i - 1 + mesmaFam.length) % mesmaFam.length] : null;
       const prox = mesmaFam.length > 1 ? mesmaFam[(i + 1) % mesmaFam.length] : null;
       const fav = favs.includes(p.id);
+      const w = WIKI[p.c] || {};
       return { titulo: p.n, nav: "plantas", cor: bs[0] ? bs[0].cor : null, html: `
         ${voltar()}
         ${folhaHerbario(p)}
@@ -197,10 +200,13 @@
           <div><dt>${svg("pino")} De onde vem</dt><dd>${esc(p.o)}</dd></div>
           <div><dt>${svg("folhas")} Família</dt><dd><a href="#/plantas/familia/${encodeURIComponent(p.f)}">${esc(p.f)}</a> (${plural(mesmaFam.length, "planta no atlas", "plantas no atlas")})</dd></div>
           ${bs.length ? `<div><dt>${svg("globo")} ${bs.length > 1 ? "Biomas" : "Bioma"}</dt><dd>${bs.map(b => `<a href="#/bioma/${b.id}">${esc(b.nome)}</a>`).join("<br>")}</dd></div>` : ""}
+          ${w.x && IUCN[w.x] ? `<div><dt>${svg("folhas")} Conservação</dt><dd><span class="selo-iucn iucn-${w.x}">${IUCN[w.x][0]}</span> ${IUCN[w.x][1]}<br><small class="nota">Lista Vermelha da IUCN</small></dd></div>` : ""}
         </dl>
         ${f ? `<section class="bloco"><h2>Três coisas para saber</h2><ul class="topicos">${f.fatos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
           <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
           ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
+        ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2><p>${esc(w.t)}</p>
+          <p class="nota">Trecho do verbete <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}
         ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
           <a class="botao" href="#/planta/${ant.id}"><small>${svg("voltar")} Mesma família</small><b>${esc(ant.n)}</b></a>
           <a class="botao prox" href="#/planta/${prox.id}"><small>Mesma família ${svg("seguir")}</small><b>${esc(prox.n)}</b></a>
@@ -263,7 +269,7 @@
           ${instalavel ? `<button class="botao cheio" id="instalar">Colocar na tela inicial</button>` :
             `<p>No Android, toque nos três pontinhos do navegador e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
              <p>No iPhone ou iPad, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>`}
-          <p class="nota">O atlas guarda no aparelho cada planta que você abre. Assim, as plantas já vistas continuam disponíveis mesmo sem internet.</p></section>
+          <p class="nota">Na primeira visita, o atlas guarda no aparelho todas as pranchas e textos (cerca de 180 MB). Depois disso, funciona inteiro mesmo sem internet.</p><p class="nota" id="estado-offline" aria-live="polite"></p></section>
         <section class="bloco"><h2>Sobre o atlas</h2>
           <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas e pinturas antigas em domínio público, reunidas no Wikimedia Commons.</p>
           <a class="botao" href="#/creditos">Ver os créditos das imagens</a></section>` };
@@ -506,6 +512,40 @@
   let eventoInstalar = null, instalavel = false;
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); eventoInstalar = e; instalavel = true; });
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+  /* Guardar todas as pranchas no aparelho, aos poucos, para usar sem internet */
+  const offline = { total: (window.ARQ_IMG || []).length, feitas: 0, pronto: false, parado: false };
+  const mostraOffline = () => {
+    const el = $("#estado-offline"); if (!el) return;
+    if (!("caches" in window)) { el.textContent = "Este navegador não permite guardar o atlas no aparelho."; return; }
+    if (offline.pronto) el.textContent = "Tudo guardado: o atlas inteiro já funciona sem internet.";
+    else if (offline.parado) el.textContent = `Guardadas ${offline.feitas.toLocaleString("pt-BR")} de ${offline.total.toLocaleString("pt-BR")} pranchas. O resto será guardado quando houver internet.`;
+    else el.textContent = `Guardando as pranchas no aparelho: ${offline.feitas.toLocaleString("pt-BR")} de ${offline.total.toLocaleString("pt-BR")}. Pode continuar usando o atlas normalmente.`;
+  };
+  async function guardarTudo() {
+    if (!("caches" in window) || !window.ARQ_IMG) return;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    const c = await caches.open("atlasbot-img");
+    const lista = new Set(window.ARQ_IMG.map(u => new URL(u, location.href).href));
+    const ja = new Set((await c.keys()).map(r => r.url.split("?")[0]));
+    for (const u of ja) if (!lista.has(u)) c.delete(u).catch(() => {});
+    const falta = [...lista].filter(u => !ja.has(u));
+    offline.feitas = offline.total - falta.length; mostraOffline();
+    let erros = 0, i = 0;
+    const trabalhador = async () => {
+      while (i < falta.length && erros < 25) {
+        const u = falta[i++];
+        try { const r = await fetch(u, { cache: "no-store" }); if (r.ok) { await c.put(u, r); offline.feitas++; } else erros++; }
+        catch (e) { erros++; }
+        if (offline.feitas % 10 === 0) mostraOffline();
+      }
+    };
+    await Promise.all([trabalhador(), trabalhador(), trabalhador()]);
+    offline.pronto = offline.feitas >= offline.total; offline.parado = !offline.pronto; mostraOffline();
+    if (offline.parado) window.addEventListener("online", () => { offline.parado = false; guardarTudo(); }, { once: true });
+  }
+  window.addEventListener("load", () => setTimeout(() => guardarTudo().catch(() => {}), 4000));
+  window.addEventListener("hashchange", () => setTimeout(mostraOffline, 50));
 
   rota();
 })();
