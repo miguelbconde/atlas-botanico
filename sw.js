@@ -1,5 +1,5 @@
 /* Atlas Botânico — funciona sem internet depois da primeira visita */
-const VERSAO = "atlasbot-13f163d29b";
+const VERSAO = "atlasbot-b106574d96";
 const IMGCACHE = "atlasbot-img";
 const ESSENCIAIS = ["./", "app.js", "data/biomas.js", "data/catalogo.js", "data/conteudo.js", "data/fichas.js", "data/imagens.js", "data/wiki.js", "estilo.css", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/fraunces-latin-wght-italic.woff2", "fonts/fraunces-latin-wght-normal.woff2", "icones/apple-180.png", "icones/icone-192.png", "icones/icone-512.png", "icones/icone.svg", "icones/mascaravel-512.png", "index.html", "manifest.webmanifest", "data/arquivos-img.js"];
 self.addEventListener("install", e => {

@@ -188,8 +188,10 @@
       const w = WIKI[p.c] || {};
       return { titulo: p.n, nav: "plantas", cor: bs[0] ? bs[0].cor : null, html: `
         ${voltar()}
+        <div class="planta-grade"><div class="lado-prancha">
         ${folhaHerbario(p)}
         <p class="credito">Ilustração: ${credito(p.i)}</p>
+        </div><div class="lado-texto">
         <header class="cabeca-planta"><h1>${esc(p.n)}</h1><div class="cientifico">${esc(p.c)}</div></header>
         <div class="linha-botoes">
           <button class="botao favorita" data-fav="${p.id}" aria-pressed="${fav}">${svg("coracao")} <span>${fav ? "Está nas favoritas" : "Guardar nas favoritas"}</span></button>
@@ -210,7 +212,7 @@
         ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
           <a class="botao" href="#/planta/${ant.id}"><small>${svg("voltar")} Mesma família</small><b>${esc(ant.n)}</b></a>
           <a class="botao prox" href="#/planta/${prox.id}"><small>Mesma família ${svg("seguir")}</small><b>${esc(prox.n)}</b></a>
-        </nav>` : ""}` };
+        </nav>` : ""}</div></div>` };
     },
     plantas(tipo, valor) {
       const familias = [...new Set(CAT.map(p => p.f))].sort((a, b) => a.localeCompare(b, "pt"));
@@ -297,6 +299,7 @@
     if (nome === "contemplar") { abreContemplar(); return; }
     fechaCamadas(); fechaLupa();
     const t = (telas[nome] || telas.inicio)(partes[1], partes[2]);
+    main.dataset.tela = nome in telas ? nome : "inicio";
     main.innerHTML = t.html;
     main.style.setProperty("--cor", t.cor || "var(--anil)");
     document.title = t.titulo === "Atlas Botânico" ? "Atlas Botânico" : t.titulo + " · Atlas Botânico";

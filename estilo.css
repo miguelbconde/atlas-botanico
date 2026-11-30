@@ -79,7 +79,7 @@ main{max-width:46rem;margin:0 auto;padding:0 1rem 2rem}
 .folha-herbario{position:relative;background:var(--folha);box-shadow:var(--sombra);border-radius:3px;
   padding:1.2rem 1.2rem 1rem;margin:0}
 .folha-herbario .prancha{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.folha-herbario img{margin:0 auto;max-height:68vh;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.folha-herbario img{margin:0 auto;max-height:68vh;max-height:62svh;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
 html[data-tema="escuro"] .folha-herbario img{mix-blend-mode:normal;border-radius:2px}
 .fita{position:absolute;width:3.2rem;height:1rem;background:var(--cinta);opacity:.85}
 .fita.a{top:.35rem;left:1.6rem;transform:rotate(-4deg)}
@@ -113,7 +113,7 @@ html[data-tema="escuro"] .pranchas img{mix-blend-mode:normal}
 
 /* página de ambiente */
 .paisagem{margin:0 -1rem;position:relative}
-.paisagem img{width:100%;height:auto;aspect-ratio:4/3;max-height:58vh;object-fit:cover;object-position:50% 38%}
+.paisagem img{width:100%;height:auto;aspect-ratio:4/3;max-height:58vh;max-height:52svh;object-fit:cover;object-position:50% 38%}
 .paisagem figcaption,.credito{font-size:.78rem;color:var(--suave);padding:.35rem 1rem 0}
 .titulo-ambiente{border-left:.5rem solid var(--cor);padding-left:.8rem;margin:1.2rem 0 1rem}
 .titulo-ambiente p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--suave);margin:.3rem 0 0}
@@ -260,3 +260,83 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .iucn-EN,.iucn-CR,.iucn-EW{background:#f1cfc9;color:#5e1a10}
 .bloco.wiki p:first-of-type{line-height:1.6}
 [data-tema="escuro"] .selo-iucn{filter:brightness(.85)}
+
+/* ---------- toque, celular e iPad ---------- */
+a,button,summary,select,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.topo,main{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+.paisagem{margin-left:calc(-1 * max(1rem,env(safe-area-inset-left)));margin-right:calc(-1 * max(1rem,env(safe-area-inset-right)))}
+.nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+/* celular deitado: barra de baixo mais baixa, prancha na altura da tela */
+@media (orientation:landscape) and (max-height:32rem){
+  body{padding-bottom:calc(3.6rem + env(safe-area-inset-bottom))}
+  .nav a{flex-direction:row;justify-content:center;min-height:3.3rem;gap:.45rem;padding:.4rem .2rem;font-size:.9rem}
+  .nav a[aria-current="page"]::after{display:none}
+  .nav a[aria-current="page"]{background:var(--liquen);border-radius:.6rem}
+  .topo{padding-top:.5rem;padding-bottom:.2rem}
+  .folha-herbario img{max-height:calc(100svh - 7.5rem)}
+  .hoje-grade,.planta-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.4rem;align-items:start}
+  .lado-prancha{position:sticky;top:.5rem}
+  .lado-texto .cabeca-planta{margin-top:0}
+  .lado-texto .cabeca-planta h1{font-size:1.7rem}
+  .paisagem img{max-height:70svh}
+}
+
+/* telas largas (iPad deitado, iPad grande, computador): mais espaço */
+@media (min-width:60rem){
+  .topo{max-width:74rem}
+  main{max-width:74rem}
+  main[data-tela="historia"],main[data-tela="ajustes"],main[data-tela="creditos"]{max-width:48rem}
+  .abertura,.saudacao,main[data-tela="bioma"] .bloco>p,main[data-tela="bioma"] .definicao{max-width:46rem}
+  .pranchas{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1rem}
+  .ambientes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtros{max-width:48rem}
+  .hoje-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+  .hoje .folha-herbario img{max-height:70svh}
+  .hoje h1{font-size:2.8rem}
+  /* ficha da planta em duas colunas: prancha parada à esquerda, texto rolando à direita */
+  .planta-grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+  .lado-prancha{position:sticky;top:1rem}
+  .lado-prancha .folha-herbario img{max-height:calc(100svh - 10rem)}
+  .lado-texto .cabeca-planta{margin-top:.2rem}
+  .lado-texto .linha-botoes .botao{flex-basis:100%}
+  main[data-tela="bioma"] .paisagem{margin-left:0;margin-right:0}
+  main[data-tela="bioma"] .paisagem img{max-height:60svh;aspect-ratio:16/9}
+}
+
+/* iPad deitado e telas largas e não muito altas: navegação vira coluna à esquerda */
+@media (min-width:60rem) and (orientation:landscape){
+  body{padding-bottom:0;padding-left:calc(7rem + env(safe-area-inset-left))}
+  .topo,main{padding-left:1.5rem}
+  .nav{top:0;right:auto;width:calc(7rem + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--fio);
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;align-items:center}
+  .nav ul{grid-template-columns:1fr;gap:.8rem;width:100%}
+  .nav a{min-height:5.2rem;font-size:.85rem}
+  .nav a[aria-current="page"]::after{display:none}
+  .nav a[aria-current="page"]{background:var(--liquen);border-radius:.8rem;margin:0 .5rem}
+}
+
+/* Folhear: no celular, botões que cabem; em tela larga deitada, controles ao lado da prancha */
+@media (max-width:26rem){
+  .contemplar .controles{gap:.4rem;padding-left:.5rem;padding-right:.5rem}
+  .contemplar .controles .botao[data-c="ant"],.contemplar .controles .botao[data-c="prox"]{flex:0 0 3rem}
+  .contemplar .controles .botao{font-size:.92rem;gap:.3rem}
+  .contemplar .controles .botao svg{width:1.1rem;height:1.1rem}
+  .contemplar .dica{display:none}
+}
+@media (orientation:landscape) and (min-width:44rem){
+  .contemplar{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,22rem);grid-template-rows:auto 1fr auto auto auto 1fr;
+    padding-right:env(safe-area-inset-right);padding-left:env(safe-area-inset-left)}
+  .contemplar .trilho{grid-column:1;grid-row:1 / -1}
+  .contemplar .topo-cont{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;gap:.6rem;padding:1rem 1rem 0}
+  .contemplar .topo-cont .sair{order:-1}
+  .contemplar .dica{display:none}
+  .contemplar .legenda{grid-column:2;grid-row:3;text-align:left;padding:0 1rem}
+  .contemplar .legenda strong{font-size:1.9rem}
+  .contemplar .controles{grid-column:2;grid-row:4;flex-wrap:wrap;justify-content:flex-start;padding:1rem}
+  .contemplar .controles .botao{max-width:none}
+  .contemplar .controles .botao[data-c="ficha"],.contemplar .controles .botao[data-c="lupa"]{flex:1 1 100%;order:2}
+  .contemplar .controles .botao[data-c="ant"],.contemplar .controles .botao[data-c="prox"]{flex:1 1 40%}
+  .contemplar .controles.baixo{grid-row:5;padding-top:0}
+  .contemplar .slide{padding:1rem 0 1rem 1.5rem}
+}
