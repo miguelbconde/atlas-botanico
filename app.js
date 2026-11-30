@@ -269,7 +269,7 @@
           ${instalavel ? `<button class="botao cheio" id="instalar">Colocar na tela inicial</button>` :
             `<p>No Android, toque nos três pontinhos do navegador e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
              <p>No iPhone ou iPad, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>`}
-          <p class="nota">Na primeira visita, o atlas guarda no aparelho todas as pranchas e textos (cerca de 180 MB). Depois disso, funciona inteiro mesmo sem internet.</p><p class="nota" id="estado-offline" aria-live="polite"></p></section>
+          <p class="nota">Na primeira visita, o atlas guarda no aparelho todas as pranchas e textos (cerca de 200 MB). Depois disso, funciona inteiro mesmo sem internet.</p><p class="nota" id="estado-offline" aria-live="polite"></p></section>
         <section class="bloco"><h2>Sobre o atlas</h2>
           <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas e pinturas antigas em domínio público, reunidas no Wikimedia Commons.</p>
           <a class="botao" href="#/creditos">Ver os créditos das imagens</a></section>` };
