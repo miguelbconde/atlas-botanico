@@ -1,18 +1,29 @@
 (function () {
   "use strict";
-  const A = window.AMBIENTES, P = window.PLANTAS, H = window.HISTORIA, IMG = window.IMAGENS || {};
+  const B = window.BIOMAS, CAT = window.CATALOGO, FICHAS = window.PLANTAS, H = window.HISTORIA, IMG = window.IMAGENS || {};
   const $ = (s, r = document) => r.querySelector(s);
   const main = $("#conteudo");
-  const amb = id => A.find(a => a.id === id);
-  const pl = id => P.find(p => p.id === id);
+  const porId = new Map(CAT.map(p => [p.id, p]));
+  const porNome = new Map(); CAT.forEach(p => { porNome.set(p.c, p); });
+  const fichaDe = new Map(FICHAS.map(f => [f.id, f]));
+  const EXTRA = window.FICHAS_EXTRA || {};
+  CAT.forEach(p => { if (!fichaDe.has(p.id) && EXTRA[p.c]) fichaDe.set(p.id, EXTRA[p.c]); });
+  const bio = id => B.find(b => b.id === id);
+  const pl = id => porId.get(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ordAlfa = (x, y) => x.n.localeCompare(y.n, "pt");
+  const plural = (n, um, varios) => `${n.toLocaleString("pt-BR")} ${n === 1 ? um : varios}`;
+  // gênero e espécie, para casar nomes das listas de plantas típicas
+  const casaNome = nome => porNome.get(nome) || CAT.find(p => p.c.startsWith(nome + " ") || p.c === nome);
 
   /* ---------- memória local (com proteção) ---------- */
   const guarda = {
     ler(k, pad) { try { const v = localStorage.getItem("atlasbot:" + k); return v === null ? pad : JSON.parse(v); } catch (e) { return pad; } },
     gravar(k, v) { try { localStorage.setItem("atlasbot:" + k, JSON.stringify(v)); } catch (e) {} }
   };
-  let favs = guarda.ler("favoritas", []);
+  let favs = guarda.ler("favoritas", []).filter(id => porId.has(id));
   const ajustes = Object.assign({ letra: "normal", tema: "claro", movimento: "normal" }, guarda.ler("ajustes", {}));
   function aplicaAjustes() {
     const h = document.documentElement;
@@ -24,37 +35,36 @@
 
   /* ---------- ícones (traço) ---------- */
   const ic = {
-    casa: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
-    paisagem: '<path d="M2 19l6-8 4 5 3-3 7 6z"/><circle cx="17" cy="6" r="2.5"/>',
     folhas: '<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c4-5 8-8 11-10"/>',
     coracao: '<path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
-    voltar: '<path d="M15 5l-7 7 7 7"/>',
-    seguir: '<path d="M9 5l7 7-7 7"/>',
+    voltar: '<path d="M15 5l-7 7 7 7"/>', seguir: '<path d="M9 5l7 7-7 7"/>',
     lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
     mais: '<path d="M12 5v14M5 12h14"/>', menos: '<path d="M5 12h14"/>',
     fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
     pausa: '<path d="M8 5v14M16 5v14"/>', tocar: '<path d="M7 5l12 7-12 7z"/>',
     pino: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
-    ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+    olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    termometro: '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/>',
+    gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+    mapa: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
   };
-  const svg = (n, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ic[n]}</svg>`;
+  const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 
   /* ---------- imagens ---------- */
-  function imgTag(id, tam = "g", alt = "", extra = "") {
-    const im = IMG[id];
-    if (!im) return "";
-    const src = tam === "p" ? im.p : im.g;
-    return `<img src="${src}" alt="${esc(alt)}" width="${tam === "p" ? im.pw : im.gw}" height="${tam === "p" ? im.ph : im.gh}" loading="lazy" decoding="async" ${extra}>`;
+  function imgTag(k, tam = "g", alt = "", extra = 'loading="lazy"') {
+    const im = IMG[k]; if (!im) return "";
+    const p = tam === "p";
+    return `<img src="${p ? im.p : im.g}" alt="${esc(alt)}" width="${p ? im.pw : im.gw}" height="${p ? im.ph : im.gh}" decoding="async" ${extra}>`;
   }
-  const credito = id => IMG[id] ? `${IMG[id].legenda ? esc(IMG[id].legenda) + ". " : ""}${esc(IMG[id].autor)}${IMG[id].ano ? ", " + esc(IMG[id].ano) : ""}. ${esc(IMG[id].licenca)}.` : "";
+  const credito = k => { const v = IMG[k]; if (!v) return ""; return `${v.legenda ? esc(v.legenda) + ". " : ""}${esc(v.autor)}${v.ano ? ", " + esc(v.ano) : ""}. ${esc(v.licenca)}.`; };
 
   /* ---------- planta do dia ---------- */
   function plantaDoDia() {
     const d = new Date(); const n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) + d.getFullYear() * 7;
-    const com = P.filter(p => IMG[p.id]);
-    return com[n % com.length];
+    const lista = CAT.filter(p => IMG[p.i]);
+    return lista[(n * 37) % lista.length];
   }
   function saudacao() {
     const h = new Date().getHours();
@@ -63,27 +73,45 @@
     return `${s}. Hoje é ${dia}.`;
   }
 
-  const folhaHerbario = (p, botaoZoom = true) => `
+  const nomeBiomas = p => p.b.map(bio).filter(Boolean);
+  const folhaHerbario = p => {
+    const bs = nomeBiomas(p);
+    return `
     <figure class="folha-herbario">
       <span class="fita a" aria-hidden="true"></span><span class="fita b" aria-hidden="true"></span>
-      ${botaoZoom ? `<button class="prancha" data-lupa="${p.id}" aria-label="Ver a ilustração de ${esc(p.nome)} em tamanho maior">${imgTag(p.id, "g", "Ilustração botânica de " + p.nome, 'loading="eager"')}</button>`
-                  : imgTag(p.id, "g", "Ilustração botânica de " + p.nome)}
+      <button class="prancha" data-lupa="${p.id}" aria-label="Ampliar a ilustração de ${esc(p.n)}">${imgTag(p.i, "g", "Ilustração botânica de " + p.n, 'loading="eager"')}</button>
       <figcaption class="etiqueta">
-        <div class="nome">${esc(p.nome)}</div>
-        <div class="cientifico">${esc(p.cientifico)}</div>
-        <div class="familia">Família das ${esc(p.familia.toLowerCase())}<br>${esc(amb(p.ambiente).nome)}</div>
+        <div class="nome">${esc(p.n)}</div>
+        <div class="cientifico">${esc(p.c)}</div>
+        <div class="familia">${esc(p.f)}${bs.length ? "<br>" + esc(bs[0].nome) : ""}</div>
       </figcaption>
     </figure>`;
+  };
 
-  const gradePranchas = lista => `<ul class="pranchas">${lista.map(p => `
-      <li><a href="#/planta/${p.id}"><div class="mini">${imgTag(p.id, "p", "")}</div><strong>${esc(p.nome)}</strong><span class="cientifico nota">${esc(p.cientifico)}</span></a></li>`).join("")}</ul>`;
+  const cartaoPlanta = p => `<li><a href="#/planta/${p.id}"><div class="mini">${imgTag(p.i, "p", "")}</div><strong>${esc(p.n)}</strong><span class="cientifico nota">${esc(p.c)}</span></a></li>`;
+  const gradePranchas = lista => `<ul class="pranchas">${lista.map(cartaoPlanta).join("")}</ul>`;
+
+  /* grade com "mostrar mais" (evita carregar centenas de imagens de uma vez) */
+  const LOTE = 24;
+  function gradeLotes(lista, idGrade) {
+    const primeiros = lista.slice(0, LOTE);
+    return `<ul class="pranchas" id="${idGrade}">${primeiros.map(cartaoPlanta).join("")}</ul>
+      ${lista.length > LOTE ? `<button class="botao mostrar-mais" data-mais="${idGrade}">Mostrar mais ${Math.min(LOTE, lista.length - LOTE)} plantas</button>` : ""}`;
+  }
+  const listasPendentes = {};
+  function registraLista(id, lista) { listasPendentes[id] = { lista, mostrados: LOTE }; }
+
+  const faixaBioma = b => `<li><a class="ambiente-faixa" href="#/bioma/${b.id}" style="--cor:${b.cor}">
+      ${imgTag("bio-" + b.id, "p", "")}<div><strong>${esc(b.nome)}</strong><span>${esc(b.frase)}</span></div></a></li>`;
+  const listaBiomas = grupo => `<ul class="ambientes">${B.filter(b => b.grupo === grupo).map(faixaBioma).join("")}</ul>`;
+  const voltar = () => `<button class="botao voltar" data-voltar>${svg("voltar")} Voltar</button>`;
 
   /* ---------- telas ---------- */
   const telas = {
     inicio() {
       const p = plantaDoDia();
-      return {
-        titulo: "Atlas Botânico", nav: "inicio", html: `
+      const ficha = fichaDe.get(p.id);
+      return { titulo: "Atlas Botânico", nav: "inicio", html: `
         <p class="saudacao">${saudacao()}</p>
         <section class="hoje" aria-labelledby="t-hoje">
           <h2 id="t-hoje" class="sr">Planta de hoje</h2>
@@ -91,81 +119,117 @@
             ${folhaHerbario(p)}
             <div>
               <p class="nota" style="margin-top:1rem">A planta de hoje</p>
-              <h1>${esc(p.nome)}</h1>
-              <p class="resumo">${esc(p.resumo)}</p>
+              <h1>${esc(p.n)}</h1>
+              <p class="resumo">${esc(ficha ? ficha.resumo : p.nota)}</p>
               <a class="botao cheio" href="#/planta/${p.id}">Conhecer esta planta ${svg("seguir")}</a>
             </div>
           </div>
         </section>
-        <section class="bloco" aria-labelledby="t-amb">
-          <h2 id="t-amb">Passear pelos ambientes</h2>
-          ${listaAmbientes()}
+        <section class="bloco" aria-labelledby="t-br">
+          <h2 id="t-br">Os biomas do Brasil</h2>
+          ${listaBiomas("brasil")}
+          <a class="botao largo" href="#/biomas">${svg("globo")} Ver também os 14 biomas do mundo</a>
         </section>
         <section class="bloco" aria-labelledby="t-mais">
           <h2 id="t-mais">Para ver com calma</h2>
           <div class="linha-botoes">
             <a class="botao" href="#/contemplar">${svg("olho")} Folhear as pranchas</a>
+            <a class="botao" href="#/plantas">${svg("folhas")} As ${CAT.length.toLocaleString("pt-BR")} plantas</a>
             <a class="botao" href="#/historia">${svg("relogio")} A história das plantas</a>
           </div>
-        </section>`
-      };
+        </section>` };
     },
-    ambientes() {
-      return { titulo: "Ambientes", nav: "ambientes", html: `<h1 style="margin:.8rem 0 1.2rem">Ambientes</h1>
-        <p class="abertura">Cada lugar da Terra tem suas plantas. Escolha um ambiente para passear.</p>${listaAmbientes()}` };
+    biomas() {
+      return { titulo: "Biomas", nav: "biomas", html: `
+        <h1 style="margin:.8rem 0 .6rem">Biomas</h1>
+        <p class="abertura">Bioma é uma grande região com clima, solo e vegetação parecidos. Os biomas do Brasil seguem o mapa do IBGE; os do mundo, a classificação do WWF, usada por cientistas de todo o planeta.</p>
+        <section class="bloco"><h2>Os 6 biomas do Brasil</h2>${listaBiomas("brasil")}</section>
+        <section class="bloco"><h2>Os 14 biomas do mundo</h2>${listaBiomas("mundo")}</section>` };
     },
-    ambiente(id) {
-      const a = amb(id); if (!a) return telas.inicio();
-      const lista = P.filter(p => p.ambiente === id);
-      return {
-        titulo: a.nome, nav: "ambientes", cor: a.cor, html: `
+    bioma(id) {
+      const b = bio(id); if (!b) return telas.biomas();
+      const daqui = CAT.filter(p => p.b.includes(id)).sort(ordAlfa);
+      const tipicas = b.tipicas.map(casaNome).filter(Boolean);
+      const tipicasSem = b.tipicas.filter(n => !casaNome(n));
+      const rel = (b.grupo === "brasil" ? b.mundo : b.brasil) || [];
+      registraLista("g-bioma", daqui);
+      return { titulo: b.nome, nav: "biomas", cor: b.cor, html: `
         ${voltar()}
-        <figure class="paisagem">${imgTag("amb-" + id, "g", "Paisagem: " + a.nome, 'loading="eager"')}
-          <figcaption>${credito("amb-" + id)}</figcaption></figure>
-        <header class="titulo-ambiente"><h1>${esc(a.nome)}</h1><p>${esc(a.frase)}</p></header>
-        <p class="abertura">${esc(a.intro)}</p>
+        <figure class="paisagem">${imgTag("bio-" + id, "g", "Paisagem: " + b.nome, 'loading="eager"')}
+          <figcaption>${credito("bio-" + id)}</figcaption></figure>
+        <header class="titulo-ambiente"><p class="selo">${b.grupo === "brasil" ? "Bioma brasileiro · IBGE" : "Bioma do mundo · WWF"}</p><h1>${esc(b.nome)}</h1><p>${esc(b.frase)}</p></header>
+        <p class="abertura">${esc(b.definicao)}</p>
+        <dl class="ficha-bioma">
+          ${b.ibge ? `<div><dt>${svg("mapa")} Área</dt><dd>${esc(b.ibge.area)}, ${esc(b.ibge.parte)}</dd></div>` : ""}
+          <div><dt>${svg("termometro")} Temperatura</dt><dd>${esc(b.clima.temperatura)}</dd></div>
+          <div><dt>${svg("gota")} Chuva</dt><dd>${esc(b.clima.chuva)}</dd></div>
+          <div><dt>${svg("pino")} Onde fica</dt><dd><ul>${b.onde.map(o => `<li>${esc(o)}</li>`).join("")}</ul></dd></div>
+        </dl>
+        <section class="bloco"><h2>A paisagem</h2><p>${esc(b.paisagem)}</p></section>
         <section class="bloco"><h2>Como as plantas vivem aqui</h2>
-          <ul class="topicos">${a.topicos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
-        <section class="bloco"><h2>Plantas deste ambiente</h2>${gradePranchas(lista)}</section>`
-      };
+          <ul class="topicos">${b.adaptacoes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
+        ${tipicas.length ? `<section class="bloco"><h2>Plantas típicas</h2>${gradePranchas(tipicas)}
+          ${tipicasSem.length ? `<p class="nota">Também típicas, ainda sem prancha no atlas: ${tipicasSem.map(n => `<i>${esc(n)}</i>`).join(", ")}.</p>` : ""}</section>` : ""}
+        <div class="cartao conservacao"><h3>Conservação</h3><p>${esc(b.conservacao)}</p></div>
+        ${rel.length ? `<section class="bloco"><h2>${b.grupo === "brasil" ? "Na classificação mundial" : "No Brasil"}</h2><ul class="ambientes">${rel.map(bio).filter(Boolean).map(faixaBioma).join("")}</ul></section>` : ""}
+        ${daqui.length ? `<section class="bloco"><h2>${plural(daqui.length, "planta deste bioma no atlas", "plantas deste bioma no atlas")}</h2>${gradeLotes(daqui, "g-bioma")}</section>` : ""}` };
     },
     planta(id) {
-      const p = pl(id); if (!p) return telas.inicio();
-      const a = amb(p.ambiente);
-      const irmas = P.filter(x => x.ambiente === p.ambiente);
-      const i = irmas.indexOf(p);
-      const ant = irmas[(i - 1 + irmas.length) % irmas.length], prox = irmas[(i + 1) % irmas.length];
+      const p = pl(id); if (!p) return telas.plantas();
+      const f = fichaDe.get(p.id);
+      const bs = nomeBiomas(p);
+      const mesmaFam = CAT.filter(x => x.f === p.f).sort(ordAlfa);
+      const i = mesmaFam.indexOf(p);
+      const ant = mesmaFam.length > 1 ? mesmaFam[(i - 1 + mesmaFam.length) % mesmaFam.length] : null;
+      const prox = mesmaFam.length > 1 ? mesmaFam[(i + 1) % mesmaFam.length] : null;
       const fav = favs.includes(p.id);
-      return {
-        titulo: p.nome, nav: "todas", cor: a.cor, html: `
+      return { titulo: p.n, nav: "plantas", cor: bs[0] ? bs[0].cor : null, html: `
         ${voltar()}
         ${folhaHerbario(p)}
-        <p class="credito">Ilustração: ${credito(p.id)}</p>
-        <header class="cabeca-planta"><h1>${esc(p.nome)}</h1><div class="cientifico">${esc(p.cientifico)}</div></header>
+        <p class="credito">Ilustração: ${credito(p.i)}</p>
+        <header class="cabeca-planta"><h1>${esc(p.n)}</h1><div class="cientifico">${esc(p.c)}</div></header>
         <div class="linha-botoes">
           <button class="botao favorita" data-fav="${p.id}" aria-pressed="${fav}">${svg("coracao")} <span>${fav ? "Está nas favoritas" : "Guardar nas favoritas"}</span></button>
           <button class="botao" data-lupa="${p.id}">${svg("lupa")} Ampliar a ilustração</button>
         </div>
-        <p class="resumo">${esc(p.resumo)}</p>
-        <p class="onde">${svg("pino")} <span>${esc(p.onde)}. <a href="#/ambiente/${a.id}">Ambiente: ${esc(a.nome.toLowerCase())}</a></span></p>
-        <section class="bloco"><h2>Três coisas para saber</h2>
-          <ul class="topicos">${p.fatos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
-        <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(p.curiosidade)}</p></div>
-        ${p.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(p.brasil)}</p></div>` : ""}
-        <nav class="vizinhos" aria-label="Outras plantas deste ambiente">
-          <a class="botao" href="#/planta/${ant.id}"><small>${svg("voltar")} Anterior</small><b>${esc(ant.nome)}</b></a>
-          <a class="botao prox" href="#/planta/${prox.id}"><small>Próxima ${svg("seguir")}</small><b>${esc(prox.nome)}</b></a>
-        </nav>`
-      };
+        <p class="resumo">${esc(f ? f.resumo : p.nota)}</p>
+        <dl class="ficha-bioma">
+          <div><dt>${svg("pino")} De onde vem</dt><dd>${esc(p.o)}</dd></div>
+          <div><dt>${svg("folhas")} Família</dt><dd><a href="#/plantas/familia/${encodeURIComponent(p.f)}">${esc(p.f)}</a> (${plural(mesmaFam.length, "planta no atlas", "plantas no atlas")})</dd></div>
+          ${bs.length ? `<div><dt>${svg("globo")} ${bs.length > 1 ? "Biomas" : "Bioma"}</dt><dd>${bs.map(b => `<a href="#/bioma/${b.id}">${esc(b.nome)}</a>`).join("<br>")}</dd></div>` : ""}
+        </dl>
+        ${f ? `<section class="bloco"><h2>Três coisas para saber</h2><ul class="topicos">${f.fatos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
+          <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
+          ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
+        ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
+          <a class="botao" href="#/planta/${ant.id}"><small>${svg("voltar")} Mesma família</small><b>${esc(ant.n)}</b></a>
+          <a class="botao prox" href="#/planta/${prox.id}"><small>Mesma família ${svg("seguir")}</small><b>${esc(prox.n)}</b></a>
+        </nav>` : ""}` };
     },
-    todas() {
-      const ord = [...P].sort((x, y) => x.nome.localeCompare(y.nome, "pt"));
-      return { titulo: "Todas as plantas", nav: "todas", html: `
-        <h1 style="margin:.8rem 0 1rem">Todas as plantas</h1>
-        <label for="busca" class="nota">Procurar pelo nome</label>
-        <input id="busca" class="busca" type="search" placeholder="Por exemplo: café" autocomplete="off">
-        <p class="nota" id="contagem" aria-live="polite">${ord.length} plantas, em ordem alfabética.</p>
-        <div id="resultado">${gradePranchas(ord)}</div>` };
+    plantas(tipo, valor) {
+      const familias = [...new Set(CAT.map(p => p.f))].sort((a, b) => a.localeCompare(b, "pt"));
+      const famSel = tipo === "familia" ? decodeURIComponent(valor || "") : "";
+      const bioSel = tipo === "bioma" ? valor : "";
+      return { titulo: "Plantas", nav: "plantas", html: `
+        <h1 style="margin:.8rem 0 .4rem">Plantas</h1>
+        <p class="abertura">${CAT.length.toLocaleString("pt-BR")} plantas, cada uma com sua prancha botânica antiga.</p>
+        <div class="filtros">
+          <label class="campo"><span>Procurar pelo nome</span>
+            <input id="busca" class="busca" type="search" placeholder="Por exemplo: café, rosa, orquídea" autocomplete="off"></label>
+          <label class="campo"><span>Bioma</span>
+            <select id="f-bioma" class="busca"><option value="">Todos os biomas</option>
+              <optgroup label="Brasil">${B.filter(b => b.grupo === "brasil").map(b => `<option value="${b.id}" ${b.id === bioSel ? "selected" : ""}>${esc(b.nome)}</option>`).join("")}</optgroup>
+              <optgroup label="Mundo">${B.filter(b => b.grupo === "mundo").map(b => `<option value="${b.id}" ${b.id === bioSel ? "selected" : ""}>${esc(b.nome)}</option>`).join("")}</optgroup>
+            </select></label>
+          <details class="mais-filtros" ${famSel ? "open" : ""}><summary>Mais opções: família e ordem</summary><div class="filtros">
+          <label class="campo"><span>Família</span>
+            <select id="f-familia" class="busca"><option value="">Todas as famílias</option>${familias.map(f => `<option ${f === famSel ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></label>
+          <label class="campo"><span>Ordem</span>
+            <select id="f-ordem" class="busca"><option value="alfa">Alfabética</option><option value="sorte">Surpresa</option></select></label>
+          </div></details>
+        </div>
+        <p class="nota" id="contagem" aria-live="polite"></p>
+        <div id="resultado"></div>` };
     },
     favoritas() {
       const lista = favs.map(pl).filter(Boolean);
@@ -173,7 +237,7 @@
         <h1 style="margin:.8rem 0 1rem">Minhas favoritas</h1>
         ${lista.length ? gradePranchas(lista) : `<div class="vazio"><p>Você ainda não guardou nenhuma planta.</p>
           <p>Na página de cada planta há um botão <b>Guardar nas favoritas</b>. As plantas guardadas aparecem aqui.</p>
-          <a class="botao cheio" href="#/todas">Ver todas as plantas</a></div>`}` };
+          <a class="botao cheio" href="#/plantas">Ver as plantas</a></div>`}` };
     },
     historia() {
       return { titulo: "A história das plantas", nav: "inicio", html: `
@@ -199,59 +263,83 @@
           ${instalavel ? `<button class="botao cheio" id="instalar">Colocar na tela inicial</button>` :
             `<p>No Android, toque nos três pontinhos do navegador e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
              <p>No iPhone ou iPad, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>`}
-          <p class="nota">Depois da primeira visita, o atlas funciona mesmo sem internet.</p></section>
+          <p class="nota">O atlas guarda no aparelho cada planta que você abre. Assim, as plantas já vistas continuam disponíveis mesmo sem internet.</p></section>
         <section class="bloco"><h2>Sobre o atlas</h2>
-          <p>Textos escritos para este atlas. As ilustrações são pranchas botânicas e pinturas antigas em domínio público, reunidas no Wikimedia Commons.</p>
+          <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas e pinturas antigas em domínio público, reunidas no Wikimedia Commons.</p>
           <a class="botao" href="#/creditos">Ver os créditos das imagens</a></section>` };
     },
     creditos() {
-      const itens = Object.entries(IMG).map(([k, v]) => {
-        const nome = k.startsWith("amb-") ? "Paisagem: " + (amb(k.slice(4)) || {}).nome : (pl(k) ? pl(k).nome : (k[0].toUpperCase() + k.slice(1)));
-        return `<li><b>${esc(nome)}</b> — ${credito(k)} <a href="${esc(v.fonte)}" rel="noopener" target="_blank">Ver original</a></li>`;
-      }).join("");
-      return { titulo: "Créditos", nav: "", html: `${voltar()}<h1 style="margin:.6rem 0 1rem">Créditos das imagens</h1><ul class="creditos">${itens}</ul>` };
+      const grupos = {};
+      CAT.forEach(p => { const v = IMG[p.i]; if (!v) return; (grupos[v.autor] = grupos[v.autor] || []).push(p); });
+      const obras = Object.entries(grupos).sort((a, b) => b[1].length - a[1].length);
+      const paisagens = B.filter(b => IMG["bio-" + b.id]);
+      return { titulo: "Créditos", nav: "", html: `${voltar()}<h1 style="margin:.6rem 0 1rem">Créditos das imagens</h1>
+        <p>Todas as imagens estão em domínio público e foram reunidas no Wikimedia Commons. Toque em um nome para ver o arquivo original.</p>
+        <section class="bloco"><h2>Paisagens dos biomas</h2><ul class="creditos">${paisagens.map(b => `<li><b>${esc(b.nome)}</b> — ${credito("bio-" + b.id)} <a href="${esc(IMG["bio-" + b.id].fonte)}" rel="noopener" target="_blank">original</a></li>`).join("")}</ul></section>
+        ${obras.map(([obra, ps]) => `<details class="bloco obra"><summary><b>${esc(obra)}</b> — ${plural(ps.length, "prancha", "pranchas")}</summary>
+          <ul class="creditos">${ps.sort(ordAlfa).map(p => `<li><a href="${esc(IMG[p.i].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a>${IMG[p.i].ano ? ", " + esc(IMG[p.i].ano) : ""}</li>`).join("")}</ul></details>`).join("")}` };
     }
   };
-
-  const listaAmbientes = () => `<ul class="ambientes">${A.map(a => `
-    <li><a class="ambiente-faixa" href="#/ambiente/${a.id}" style="--cor:${a.cor}">
-      ${imgTag("amb-" + a.id, "p", "")}<div><strong>${esc(a.nome)}</strong><span>${esc(a.frase)}</span></div></a></li>`).join("")}</ul>`;
-  const voltar = () => `<button class="botao voltar" data-voltar>${svg("voltar")} Voltar</button>`;
 
   /* ---------- roteamento ---------- */
   let ultimaRota = null;
   function rota() {
     const partes = location.hash.replace(/^#\/?/, "").split("/");
-    const nome = partes[0] || "inicio";
+    let nome = partes[0] || "inicio";
+    if (nome === "todas") nome = "plantas";
+    if (nome === "ambientes") nome = "biomas";
     if (nome === "contemplar") { abreContemplar(); return; }
     fechaCamadas(); fechaLupa();
-    const t = (telas[nome] || telas.inicio)(partes[1]);
+    const t = (telas[nome] || telas.inicio)(partes[1], partes[2]);
     main.innerHTML = t.html;
     main.style.setProperty("--cor", t.cor || "var(--anil)");
     document.title = t.titulo === "Atlas Botânico" ? "Atlas Botânico" : t.titulo + " · Atlas Botânico";
     document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.nav === t.nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (ultimaRota !== null) { window.scrollTo(0, 0); const h = main.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     ultimaRota = location.hash;
-    if (nome === "todas") ligaBusca();
+    if ($("#busca")) ligaFiltros();
   }
   window.addEventListener("hashchange", rota);
 
-  function ligaBusca() {
-    const inp = $("#busca"), res = $("#resultado"), cont = $("#contagem");
-    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    inp.addEventListener("input", () => {
+  function ligaFiltros() {
+    const inp = $("#busca"), fb = $("#f-bioma"), ff = $("#f-familia"), fo = $("#f-ordem"), res = $("#resultado"), cont = $("#contagem");
+    const salvo = guarda.ler("filtros", {});
+    if (!location.hash.includes("/familia/") && !location.hash.includes("/bioma/")) {
+      if (salvo.q) inp.value = salvo.q; if (salvo.b) fb.value = salvo.b; if (salvo.f) ff.value = salvo.f;
+    }
+    let sorte = null;
+    function filtra() {
       const q = norm(inp.value.trim());
-      const ord = [...P].sort((x, y) => x.nome.localeCompare(y.nome, "pt"))
-        .filter(p => !q || norm(p.nome + " " + p.cientifico + " " + p.familia).includes(q));
-      res.innerHTML = ord.length ? gradePranchas(ord) : `<div class="vazio"><p>Nenhuma planta com esse nome. Tente escrever só o começo, por exemplo: <b>mang</b>.</p></div>`;
-      cont.textContent = q ? `${ord.length} ${ord.length === 1 ? "planta encontrada" : "plantas encontradas"}.` : `${P.length} plantas, em ordem alfabética.`;
-    });
+      let lista = CAT.filter(p => (!fb.value || p.b.includes(fb.value)) && (!ff.value || p.f === ff.value) &&
+        (!q || norm(p.n + " " + p.c + " " + p.f + " " + p.o).includes(q)));
+      if (fo.value === "sorte") { if (!sorte) sorte = new Map(embaralha(CAT).map((p, i) => [p.id, i])); lista.sort((a, b) => sorte.get(a.id) - sorte.get(b.id)); }
+      else lista.sort(ordAlfa);
+      guarda.gravar("filtros", { q: inp.value, b: fb.value, f: ff.value });
+      registraLista("g-plantas", lista);
+      res.innerHTML = lista.length ? gradeLotes(lista, "g-plantas") : `<div class="vazio"><p>Nenhuma planta encontrada.</p><p>Tente escrever só o começo do nome, por exemplo <b>orq</b>, ou escolha "Todos os biomas" e "Todas as famílias".</p><button class="botao" id="limpar">Limpar a procura</button></div>`;
+      const filtros = [fb.value && bio(fb.value).nome, ff.value].filter(Boolean).join(", ");
+      cont.textContent = `${plural(lista.length, "planta", "plantas")}${filtros ? " em " + filtros : ""}${q ? ` com “${inp.value.trim()}”` : ""}.`;
+    }
+    let t = null;
+    inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(filtra, 180); });
+    [fb, ff, fo].forEach(s => s.addEventListener("change", filtra));
+    res.addEventListener("click", e => { if (e.target.id === "limpar") { inp.value = ""; fb.value = ""; ff.value = ""; filtra(); } });
+    filtra();
   }
 
   /* ---------- cliques ---------- */
   document.addEventListener("click", e => {
     const t = e.target.closest("button,a"); if (!t) return;
     if (t.hasAttribute("data-voltar")) { if (history.length > 1 && ultimaRota) history.back(); else location.hash = "#/"; }
+    else if (t.dataset.mais) {
+      const id = t.dataset.mais, reg = listasPendentes[id], ul = document.getElementById(id); if (!reg || !ul) return;
+      const novos = reg.lista.slice(reg.mostrados, reg.mostrados + LOTE);
+      ul.insertAdjacentHTML("beforeend", novos.map(cartaoPlanta).join(""));
+      reg.mostrados += novos.length;
+      const resta = reg.lista.length - reg.mostrados;
+      if (resta > 0) t.textContent = `Mostrar mais ${Math.min(LOTE, resta)} plantas`; else t.remove();
+      const prim = ul.children[reg.mostrados - novos.length]; if (prim) { const a = prim.querySelector("a"); a && a.focus({ preventScroll: true }); }
+    }
     else if (t.dataset.fav) {
       const id = t.dataset.fav, ja = favs.includes(id);
       favs = ja ? favs.filter(x => x !== id) : [...favs, id]; guarda.gravar("favoritas", favs);
@@ -272,13 +360,13 @@
   let lupaAberta = null;
   function fechaLupa() { if (lupaAberta) { lupaAberta.remove(); lupaAberta = null; if (!camada) document.body.style.overflow = ""; } }
   function abreLupa(id) {
-    const p = pl(id), im = IMG[id]; if (!im) return;
+    const p = pl(id); if (!p) return; const im = IMG[p.i]; if (!im) return;
     fechaLupa();
     const div = document.createElement("div");
-    div.className = "lupa"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Ilustração ampliada de " + p.nome);
-    div.innerHTML = `<div class="lupa-topo"><div><strong>${esc(p.nome)}</strong><span class="nota dica-lupa">Afaste dois dedos para aproximar. Arraste com um dedo.</span></div>
+    div.className = "lupa"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Ilustração ampliada de " + p.n);
+    div.innerHTML = `<div class="lupa-topo"><div><strong>${esc(p.n)}</strong><span class="nota dica-lupa">Afaste dois dedos para aproximar. Arraste com um dedo.</span></div>
         <button class="botao cheio" data-z="x">${svg("fechar")} Fechar</button></div>
-      <div class="area"><img src="${im.z || im.g}" alt="Ilustração botânica de ${esc(p.nome)}" draggable="false"></div>
+      <div class="area"><img src="${im.z || im.g}" alt="Ilustração botânica de ${esc(p.n)}" draggable="false"></div>
       <div class="controles"><button class="botao" data-z="-" aria-label="Afastar">${svg("menos")}</button>
         <button class="botao" data-z="0">Ver inteira</button>
         <button class="botao" data-z="+" aria-label="Aproximar">${svg("mais")}</button></div>`;
@@ -363,7 +451,7 @@
   let relogioSlides = null, ordemCont = null, posCont = 0;
   function abreContemplar() {
     fechaCamadas();
-    if (!ordemCont) ordemCont = P.filter(p => IMG[p.id]).sort(() => Math.random() - .5);
+    if (!ordemCont) ordemCont = embaralha(CAT.filter(p => IMG[p.i])).slice(0, 120);
     const lista = ordemCont;
     let i = posCont, sozinho = false;
     const div = document.createElement("div");
@@ -371,8 +459,8 @@
     div.innerHTML = `<div class="topo-cont"><span><span class="contador" aria-live="polite"></span><span class="dica"> · deslize para os lados</span></span>
         <button class="botao sair" data-c="sair">${svg("fechar")} Sair</button></div>
       <div class="trilho" tabindex="0" aria-label="Pranchas. Passe o dedo para os lados.">${lista.map((p, k) => `
-        <figure class="slide"><button class="prancha-cont" data-ficha="${p.id}" aria-label="Abrir a ficha de ${esc(p.nome)}">
-          <img src="${k === i ? IMG[p.id].g : ""}" data-src="${IMG[p.id].g}" alt="Ilustração botânica de ${esc(p.nome)}" width="${IMG[p.id].gw}" height="${IMG[p.id].gh}"></button></figure>`).join("")}</div>
+        <figure class="slide"><button class="prancha-cont" data-ficha="${p.id}" aria-label="Abrir a ficha de ${esc(p.n)}">
+          <img src="${k === i ? IMG[p.i].g : ""}" data-src="${IMG[p.i].g}" alt="Ilustração botânica de ${esc(p.n)}" width="${IMG[p.i].gw}" height="${IMG[p.i].gh}"></button></figure>`).join("")}</div>
       <div class="legenda"></div>
       <div class="controles"><button class="botao" data-c="ant" aria-label="Prancha anterior">${svg("voltar")}</button>
         <button class="botao" data-c="ficha">${svg("folhas")} Ficha</button>
@@ -384,7 +472,7 @@
     const carrega = k => { const im = slides[k] && slides[k].querySelector("img"); if (im && !im.getAttribute("src")) im.src = im.dataset.src; };
     function atualiza() {
       const p = lista[i]; posCont = i;
-      leg.innerHTML = `<strong>${esc(p.nome)}</strong><span class="cientifico">${esc(p.cientifico)}</span>`;
+      leg.innerHTML = `<strong>${esc(p.n)}</strong><span class="cientifico">${esc(p.c)}</span>`;
       cont.textContent = `${i + 1} de ${lista.length}`;
       [i - 1, i, i + 1, i + 2].forEach(k => carrega((k + lista.length) % lista.length));
     }

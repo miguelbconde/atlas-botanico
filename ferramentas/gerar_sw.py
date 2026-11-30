@@ -11,7 +11,7 @@ h = hashlib.sha1()
 for p in arqs: h.update(open(os.path.join(app, p), "rb").read())
 ver = h.hexdigest()[:10]
 essenciais = [p for p in arqs if not p.startswith("img/") and not p.startswith(".")]
-imagens = [p for p in arqs if p.startswith("img/") and not p.endswith("-z.webp")]  # ampliações grandes: guardadas só quando abertas
+imagens = [p for p in arqs if p.startswith("img/") and p.startswith("img/b/") and p.endswith("-p.webp")]  # miniaturas e paisagens; pranchas grandes são guardadas quando abertas
 sw = f"""/* Atlas Botânico — funciona sem internet depois da primeira visita */
 const VERSAO = "atlasbot-{ver}";
 const ESSENCIAIS = {json.dumps(["./"] + essenciais)};

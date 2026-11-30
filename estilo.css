@@ -221,3 +221,34 @@ html[data-letra="enorme"] .marca{font-size:1rem}
 .contemplar .controles .botao[data-c="ant"],.contemplar .controles .botao[data-c="prox"]{flex:0 0 3.2rem;padding:0}
 .contemplar .controles .botao{gap:.3rem;padding-left:.3rem;padding-right:.3rem}
 .contemplar .controles .botao{font-size:.95rem}.contemplar .controles .botao svg{width:1.1rem;height:1.1rem}
+
+/* ---------- biomas e catálogo ---------- */
+.selo{font-size:.85rem;color:var(--suave);margin:0 0 .2rem!important;font-family:var(--sans)!important;font-style:normal!important}
+.botao.largo{width:100%;margin-top:1rem}
+.ficha-bioma{margin:1.2rem 0;display:grid;gap:0;background:var(--folha);border-radius:4px;box-shadow:var(--sombra)}
+.ficha-bioma>div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.8rem;padding:.75rem 1rem;border-bottom:1px solid var(--fio)}
+.ficha-bioma>div:last-child{border-bottom:0}
+.ficha-bioma dt{font-weight:700;display:flex;gap:.4rem;align-items:flex-start;color:var(--suave)}
+.ficha-bioma dt svg{width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem;color:var(--cor,var(--anil))}
+.ficha-bioma dd{margin:0}
+.ficha-bioma dd ul{margin:0;padding-left:1.1rem}
+.ficha-bioma dd li{margin-bottom:.2rem}
+@media (max-width:30rem){.ficha-bioma>div{grid-template-columns:1fr;gap:.2rem}}
+.cartao.conservacao{border-left:.45rem solid #8a5a2b}
+.filtros{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:1rem 0 .6rem}
+.campo{display:flex;flex-direction:column;gap:.25rem}
+.campo>span{font-size:.9rem;font-weight:700;color:var(--suave)}
+select.busca{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b4878' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:1.2rem;padding-right:2.6rem}
+.mostrar-mais{display:flex;width:100%;margin:1.2rem 0}
+details.obra{background:var(--folha);border-radius:4px;box-shadow:var(--sombra);padding:.8rem 1rem;margin:.8rem 0}
+details.obra summary{cursor:pointer;min-height:2.6rem;display:flex;align-items:center}
+details.obra ul{margin-top:.6rem;columns:2 12rem}
+.pranchas .cientifico{display:block;line-height:1.25;margin-top:.15rem}
+.ambiente-faixa{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr)}
+.ambiente-faixa strong,.ambiente-faixa span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media (min-width:44rem){.ambiente-faixa{grid-template-columns:minmax(0,13rem) minmax(0,1fr)}}
+h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mais-filtros{grid-column:1/-1}
+.mais-filtros summary{cursor:pointer;font-weight:700;color:var(--anil);min-height:2.8rem;display:flex;align-items:center}
+.mais-filtros .filtros{margin-top:.4rem}
+.titulo-ambiente h1{font-size:clamp(1.55rem,6.2vw,2.1rem);hyphens:manual;-webkit-hyphens:manual}
