@@ -11,7 +11,9 @@
   const EXTRA = window.FICHAS_EXTRA || {};
   CAT.forEach(p => { if (!fichaDe.has(p.id) && EXTRA[p.c]) fichaDe.set(p.id, EXTRA[p.c]); });
   const bio = id => B.find(b => b.id === id);
-  const pl = id => porId.get(id);
+  /* plantas que estavam repetidas no catálogo e foram unidas: o endereço antigo leva à ficha que ficou */
+  const UNIDAS = { "atropa-bella-donna": "atropa-belladonna", "euphorbia-splendens": "euphorbia-milii", "passiflora-caerulea": "passiflora-coerulea", "cinchona-officinalis": "quina", "espeletia-grandiflora": "frailejon" };
+  const pl = id => porId.get(UNIDAS[id] || id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -25,7 +27,7 @@
     ler(k, pad) { try { const v = localStorage.getItem("atlasbot:" + k); return v === null ? pad : JSON.parse(v); } catch (e) { return pad; } },
     gravar(k, v) { try { localStorage.setItem("atlasbot:" + k, JSON.stringify(v)); } catch (e) {} }
   };
-  let favs = guarda.ler("favoritas", []).filter(id => porId.has(id));
+  let favs = [...new Set(guarda.ler("favoritas", []).map(id => UNIDAS[id] || id))].filter(id => porId.has(id));
   const ajustes = Object.assign({ letra: "normal", tema: "claro", movimento: "normal" }, guarda.ler("ajustes", {}));
   function aplicaAjustes() {
     const h = document.documentElement;
@@ -207,8 +209,8 @@
         ${f ? `<section class="bloco"><h2>Três coisas para saber</h2><ul class="topicos">${f.fatos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
           <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
           ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
-        ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2><p>${esc(w.t)}</p>
-          <p class="nota">Trecho do verbete <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}
+        ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2>${w.n ? `<p class="nota-atlas"><b>Nota do atlas:</b> ${esc(w.n)}</p>` : ""}<p>${esc(w.t)}</p>
+          <p class="nota">${w.a ? "Trecho adaptado do verbete" : "Trecho do verbete"} <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}
         ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
           <a class="botao" href="#/planta/${ant.id}"><small>${svg("voltar")} Mesma família</small><b>${esc(ant.n)}</b></a>
           <a class="botao prox" href="#/planta/${prox.id}"><small>Mesma família ${svg("seguir")}</small><b>${esc(prox.n)}</b></a>
