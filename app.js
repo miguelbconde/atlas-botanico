@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   const WIKI = window.WIKI || {};
+  const EXTRAS = window.EXTRAS || {};
   const IUCN = { LC: ["Pouco preocupante", "Não corre risco no momento."], DD: ["Dados insuficientes", "Ainda não se sabe o bastante para avaliar."], NT: ["Quase ameaçada", "Pode correr risco em breve."], VU: ["Vulnerável", "Corre risco de desaparecer da natureza."], EN: ["Em perigo", "Corre alto risco de desaparecer da natureza."], CR: ["Criticamente em perigo", "Está perto de desaparecer da natureza."], EW: ["Extinta na natureza", "Hoje só sobrevive cultivada."] };
   const B = window.BIOMAS, CAT = window.CATALOGO, FICHAS = window.PLANTAS, H = window.HISTORIA, IMG = window.IMAGENS || {};
   const $ = (s, r = document) => r.querySelector(s);
@@ -93,6 +94,13 @@
     </figure>`;
   };
 
+  /* pranchas adicionais (por exemplo, da Flora Brasiliensis), mostradas depois da prancha principal */
+  const maisPranchas = p => {
+    const ks = (EXTRAS[p.id] || []).filter(k => IMG[k]); if (!ks.length) return "";
+    return `<section class="mais-pranchas"><h2 class="titulo-retrato">${svg("folhas")} ${ks.length > 1 ? "Outras pranchas" : "Outra prancha"}</h2>
+      ${ks.map(k => `<figure><button class="moldura" data-lupa="${p.id}" data-img="${k}" aria-label="Ampliar a prancha: ${esc(p.n)}">${imgTag(k, "g", "Prancha botânica de " + p.n)}</button>
+      <figcaption class="credito">${credito(k)}</figcaption></figure>`).join("")}</section>`;
+  };
   /* retrato da árvore inteira (gravura ou pintura antiga), quando existe */
   const chaveArvore = p => IMG["arv-" + p.id] ? "arv-" + p.id : null;
   const retratoArvore = p => {
@@ -204,6 +212,7 @@
         <div class="planta-grade"><div class="lado-prancha">
         ${folhaHerbario(p)}
         <p class="credito">Ilustração: ${credito(p.i)}</p>
+        ${maisPranchas(p)}
         ${retratoArvore(p)}
         </div><div class="lado-texto">
         <header class="cabeca-planta"><h1>${esc(p.n)}</h1><div class="cientifico">${esc(p.c)}</div></header>
@@ -304,11 +313,14 @@
       const obras = Object.entries(grupos).sort((a, b) => b[1].length - a[1].length);
       const paisagens = B.filter(b => IMG["bio-" + b.id]);
       const arvores = CAT.filter(p => IMG["arv-" + p.id]).sort(ordAlfa);
+      const extras = CAT.filter(p => EXTRAS[p.id]).sort(ordAlfa).flatMap(p => EXTRAS[p.id].filter(k => IMG[k]).map(k => [p, k]));
       return { titulo: "Créditos", nav: "", html: `${voltar()}<h1 style="margin:.6rem 0 1rem">Créditos das imagens</h1>
         <p>As imagens estão em domínio público, salvo as indicadas com licença Creative Commons (com crédito ao acervo de origem). Todas foram reunidas no Wikimedia Commons. Toque em um nome para ver o arquivo original.</p>
         <section class="bloco"><h2>Paisagens dos biomas</h2><ul class="creditos">${paisagens.map(b => `<li><b>${esc(b.nome)}</b> — ${credito("bio-" + b.id)} <a href="${esc(IMG["bio-" + b.id].fonte)}" rel="noopener" target="_blank">original</a></li>`).join("")}</ul></section>
         ${arvores.length ? `<details class="bloco obra"><summary><b>Retratos das árvores</b> — ${plural(arvores.length, "imagem", "imagens")}</summary>
           <ul class="creditos">${arvores.map(p => `<li><a href="${esc(IMG["arv-" + p.id].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a> — ${credito("arv-" + p.id)}</li>`).join("")}</ul></details>` : ""}
+        ${extras.length ? `<details class="bloco obra"><summary><b>Outras pranchas das fichas</b> — ${plural(extras.length, "imagem", "imagens")}</summary>
+          <ul class="creditos">${extras.map(([p, k]) => `<li><a href="${esc(IMG[k].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a> — ${credito(k)}</li>`).join("")}</ul></details>` : ""}
         ${obras.map(([obra, ps]) => `<details class="bloco obra"><summary><b>${esc(obra)}</b> — ${plural(ps.length, "prancha", "pranchas")}</summary>
           <ul class="creditos">${ps.sort(ordAlfa).map(p => `<li><a href="${esc(IMG[p.i].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a>${IMG[p.i].ano ? ", " + esc(IMG[p.i].ano) : ""}</li>`).join("")}</ul></details>`).join("")}` };
     }
@@ -400,7 +412,7 @@
     div.className = "lupa"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Ilustração ampliada de " + p.n);
     div.innerHTML = `<div class="lupa-topo"><div><strong>${esc(p.n)}</strong><span class="nota dica-lupa">Afaste dois dedos para aproximar. Arraste com um dedo.</span></div>
         <button class="botao cheio" data-z="x">${svg("fechar")} Fechar</button></div>
-      <div class="area"><img src="${im.z || im.g}" alt="${ehArvore ? "A árvore inteira: " : "Ilustração botânica de "}${esc(p.n)}" draggable="false"></div>
+      <div class="area"><img src="${im.z || im.g}" alt="${ehArvore && chave.startsWith("arv-") ? "A árvore inteira: " : "Ilustração botânica de "}${esc(p.n)}" draggable="false"></div>
       <div class="controles"><button class="botao" data-z="-" aria-label="Afastar">${svg("menos")}</button>
         <button class="botao" data-z="0">Ver inteira</button>
         <button class="botao" data-z="+" aria-label="Aproximar">${svg("mais")}</button></div>`;
