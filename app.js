@@ -176,10 +176,10 @@
         <section class="procura-inicio" role="search" aria-labelledby="t-procura">
           <label for="procura" id="t-procura" class="titulo-procura">${svg("lupa")} Procurar uma planta</label>
           <div class="campo-procura">
-            <input id="procura" class="busca" type="search" placeholder="Nome popular ou científico: ipê, açaí, Cecropia…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="procura-ajuda" aria-controls="procura-res">
+            <input id="procura" class="busca" type="search" placeholder="Ex.: ipê, açaí" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="procura-ajuda" aria-controls="procura-res">
             <button type="button" class="limpa-procura" id="procura-limpa" aria-label="Apagar o que foi escrito" hidden>${svg("fechar")}</button>
           </div>
-          <p class="nota" id="procura-ajuda" aria-live="polite">Basta escrever o começo do nome; acentos não fazem diferença.</p>
+          <p class="nota" id="procura-ajuda" aria-live="polite">Escreva o nome popular ou o científico. Basta o começo, e acentos não fazem diferença.</p>
           <ul class="procura-res" id="procura-res"></ul>
         </section>
         <section class="hoje" aria-labelledby="t-hoje">
@@ -452,7 +452,7 @@
     const LIM = 8; let t = null;
     function mostra() {
       const txt = inp.value.trim(); limpa.hidden = !txt;
-      if (norm(txt).length < 2) { res.innerHTML = ""; ajuda.textContent = "Basta escrever o começo do nome; acentos não fazem diferença."; return; }
+      if (norm(txt).length < 2) { res.innerHTML = ""; ajuda.textContent = "Escreva o nome popular ou o científico. Basta o começo, e acentos não fazem diferença."; return; }
       const todos = procura(txt), r = todos.slice(0, LIM);
       res.innerHTML = r.map(({ p, outro }) => `<li><a href="#/planta/${p.id}"><span class="mini">${imgTag(p.i, "p", "")}</span><span class="txt"><strong>${esc(p.n)}</strong><span class="cientifico">${esc(p.c)}</span>${outro ? `<span class="nota">também chamada ${esc(outro)}</span>` : ""}</span></a></li>`).join("") +
         (todos.length > LIM ? `<li class="ver-todas"><a href="#/plantas" data-q="${esc(txt)}">Ver as ${todos.length} plantas encontradas ${svg("seguir")}</a></li>` : "");
