@@ -300,7 +300,7 @@
   "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19127482774).jpg",
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1838",
-  "legenda": "Gravura",
+  "legenda": "Macieira-brava, ancestral das macieiras cultivadas. Gravura",
   "licenca": "Domínio público",
   "crop": null
  },
@@ -330,7 +330,7 @@
   "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (14597268378).jpg",
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1844",
-  "legenda": "Gravura",
+  "legenda": "A ginjeira (cerejeira-ácida). Gravura",
   "licenca": "Domínio público",
   "crop": null
  },
@@ -360,7 +360,7 @@
   "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19562216788).jpg",
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1854",
-  "legenda": "Gravura",
+  "legenda": "Tília-europeia, nome que Loudon dava às tílias da Europa. Gravura",
   "licenca": "Domínio público",
   "crop": null
  },
@@ -420,7 +420,7 @@
   "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19127310604).jpg",
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1844",
-  "legenda": "Gravura",
+  "legenda": "Bétula de galhos pendentes. Gravura",
   "licenca": "Domínio público",
   "crop": null
  },
@@ -580,7 +580,7 @@
   "file": "Arboretum et fruticetum Britannicum - Pinus nigra (19127256204).jpg",
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1844",
-  "legenda": "Gravura",
+  "legenda": "O pinheiro-larício, variedade da Córsega. Gravura",
   "licenca": "Domínio público",
   "crop": null
  },
@@ -613,5 +613,70 @@
   "legenda": "O ahouaí, de sementes venenosas, usadas pelos tupinambás em chocalhos. Xilogravura",
   "licenca": "Domínio público",
   "crop": null
+ },
+ "mespilus-germanica": {
+  "sp": "Mespilus germanica",
+  "src": "plates/P_164.jpg",
+  "file": "Arboretum et fruticetum britannicum, or (Plate 164) (6918253512).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "pyrus-communis": {
+  "sp": "Pyrus communis",
+  "src": "plates/P_166.jpg",
+  "file": "Arboretum et fruticetum britannicum, or (Plate 166) (7064332551).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "cydonia-oblonga": {
+  "sp": "Cydonia oblonga",
+  "src": "plates/P_188.jpg",
+  "file": "Arboretum et fruticetum britannicum, or (Plate 188) (7064344021).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "cornus-mas": {
+  "sp": "Cornus mas",
+  "src": "plates/P_191.jpg",
+  "file": "Arboretum et fruticetum britannicum, or (Plate 191) (6918267252).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "sambucus-nigra": {
+  "sp": "Sambucus nigra",
+  "src": "plates/P_192.jpg",
+  "file": "Arboretum et fruticetum britannicum, or (Plate 192) (7064345677).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "araucaria": {
+  "sp": "Araucaria angustifolia",
+  "src": "trop/Martius_araucaria.jpg",
+  "file": "Lucus Araucaria brasilianae in Prov. Minarum, da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Johann Moritz Rugendas, em Flora Brasiliensis, de Martius",
+  "ano": "1840–1906",
+  "legenda": "Bosque de araucárias em Minas Gerais. Litografia",
+  "licenca": "Domínio público",
+  "crop": [
+   0.13,
+   0.12,
+   0.9,
+   0.86
+  ]
  }
 }
