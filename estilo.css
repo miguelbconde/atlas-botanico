@@ -147,6 +147,29 @@ html[data-tema="escuro"] .pranchas img{mix-blend-mode:normal}
 /* busca */
 .busca{width:100%;font:inherit;font-size:1.1rem;padding:.8rem 1rem;border:2px solid var(--fio);border-radius:.7rem;background:var(--folha);color:var(--tinta);min-height:3.3rem}
 .busca:focus{border-color:var(--anil);outline:none}
+/* procura na página inicial */
+.procura-inicio{margin:0 0 1.6rem}
+.titulo-procura{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:0 0 .5rem;color:var(--tinta)}
+.titulo-procura svg{width:1.4rem;height:1.4rem}
+.campo-procura{position:relative}
+.campo-procura .busca{font-size:1.2rem;min-height:3.6rem;padding-right:3.6rem}
+.campo-procura .busca::-webkit-search-cancel-button{display:none}
+.limpa-procura{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;background:none;color:var(--suave);cursor:pointer;border-radius:.5rem;display:grid;place-items:center}
+.limpa-procura svg{width:1.4rem;height:1.4rem}
+.limpa-procura[hidden]{display:none}
+#procura-ajuda{margin:.45rem 0 .3rem}
+.procura-res{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.procura-res:empty{display:none}
+.procura-res a{display:flex;align-items:center;gap:.9rem;padding:.55rem .7rem;background:var(--folha);border:1px solid var(--fio);border-radius:.7rem;color:var(--tinta);text-decoration:none;min-height:4.2rem}
+.procura-res a:hover,.procura-res a:focus-visible{border-color:var(--anil);outline:2px solid var(--anil);outline-offset:1px}
+.procura-res .mini{flex:0 0 3.4rem;width:3.4rem;height:3.4rem;border-radius:.4rem;overflow:hidden;background:var(--cinta)}
+.procura-res .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.procura-res .txt{display:flex;flex-direction:column;min-width:0}
+.procura-res strong{font-size:1.15rem}
+.procura-res .cientifico{font-style:italic;color:var(--suave)}
+.procura-res .ver-todas a{justify-content:center;font-weight:600;color:var(--anil);min-height:3.3rem}
+.procura-res .ver-todas svg{width:1.2rem;height:1.2rem}
+@media (min-width:52rem){.procura-res{grid-template-columns:1fr 1fr}.procura-res .ver-todas{grid-column:1/-1}}
 .vazio{background:var(--folha);padding:1.3rem;border-radius:4px;box-shadow:var(--sombra)}
 
 /* linha do tempo */
@@ -371,3 +394,7 @@ a,button,summary,select,input,label{touch-action:manipulation;-webkit-tap-highli
 .mais-pranchas .moldura img{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;mix-blend-mode:multiply}
 html[data-tema="escuro"] .mais-pranchas .moldura img{mix-blend-mode:normal}
 .lado-prancha:has(.mais-pranchas){position:static}
+/* ficha da árvore (Embrapa) */
+.ficha-arvore h2{display:flex;align-items:center;gap:.5rem}
+.ficha-arvore h2 svg{width:1.5rem;height:1.5rem;flex:0 0 auto}
+.ficha-arvore .nota{margin-top:.6rem}

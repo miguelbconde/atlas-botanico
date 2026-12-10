@@ -2,10 +2,13 @@
   "use strict";
   const WIKI = window.WIKI || {};
   const EXTRAS = window.EXTRAS || {};
+  const EMBRAPA = window.EMBRAPA || {};
   const IUCN = { LC: ["Pouco preocupante", "Não corre risco no momento."], DD: ["Dados insuficientes", "Ainda não se sabe o bastante para avaliar."], NT: ["Quase ameaçada", "Pode correr risco em breve."], VU: ["Vulnerável", "Corre risco de desaparecer da natureza."], EN: ["Em perigo", "Corre alto risco de desaparecer da natureza."], CR: ["Criticamente em perigo", "Está perto de desaparecer da natureza."], EW: ["Extinta na natureza", "Hoje só sobrevive cultivada."] };
   const B = window.BIOMAS, CAT = window.CATALOGO, FICHAS = window.PLANTAS, H = window.HISTORIA, IMG = window.IMAGENS || {};
   const $ = (s, r = document) => r.querySelector(s);
   const main = $("#conteudo");
+  /* outros nomes populares (da Ficha da árvore) entram na procura */
+  CAT.forEach(p => { const e = EMBRAPA[p.id]; if (e && e.outros) p.a = [...new Set([...(p.a || []), ...e.outros])]; });
   const porId = new Map(CAT.map(p => [p.id, p]));
   const porNome = new Map(); CAT.forEach(p => { porNome.set(p.c, p); });
   const fichaDe = new Map(FICHAS.map(f => [f.id, f]));
@@ -94,6 +97,18 @@
     </figure>`;
   };
 
+  /* Ficha da árvore: resumo dos dados da coleção Espécies Arbóreas Brasileiras, da Embrapa */
+  const fichaArvore = p => {
+    const e = EMBRAPA[p.id]; if (!e) return "";
+    const linha = (ic, t, v) => v ? `<div><dt>${svg(ic)} ${t}</dt><dd>${esc(v)}</dd></div>` : "";
+    return `<section class="bloco ficha-arvore"><h2>${svg("arvore")} Ficha da árvore</h2>
+      <dl class="ficha-bioma">
+        ${linha("arvore", "Tamanho", e.tam)}${linha("folhas", "Flores", e.flor)}${linha("relogio", "Frutos", e.fruto)}
+        ${linha("mapa", "Onde vive", e.onde)}${linha("mais", "Para que serve", e.usos)}${linha("globo", "O nome", e.nome)}
+        ${e.outros && e.outros.length ? `<div><dt>${svg("seguir")} Outros nomes</dt><dd>${e.outros.map(esc).join(", ")}</dd></div>` : ""}
+      </dl>
+      <p class="nota">Resumo feito para o atlas com base em Paulo Ernani Ramalho Carvalho, <i>Espécies Arbóreas Brasileiras</i>, vol. ${e.vol} (Embrapa, ${e.ano}), capítulo ${esc(e.emb)}, p. ${e.pag}.</p></section>`;
+  };
   /* pranchas adicionais (por exemplo, da Flora Brasiliensis), mostradas depois da prancha principal */
   const maisPranchas = p => {
     const ks = (EXTRAS[p.id] || []).filter(k => IMG[k]); if (!ks.length) return "";
@@ -135,6 +150,15 @@
       const ficha = fichaDe.get(p.id);
       return { titulo: "Atlas Botânico", nav: "inicio", html: `
         <p class="saudacao">${saudacao()}</p>
+        <section class="procura-inicio" role="search" aria-labelledby="t-procura">
+          <label for="procura" id="t-procura" class="titulo-procura">${svg("lupa")} Procurar uma planta</label>
+          <div class="campo-procura">
+            <input id="procura" class="busca" type="search" placeholder="Nome popular ou científico: ipê, açaí, Cecropia…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="procura-ajuda" aria-controls="procura-res">
+            <button type="button" class="limpa-procura" id="procura-limpa" aria-label="Apagar o que foi escrito" hidden>${svg("fechar")}</button>
+          </div>
+          <p class="nota" id="procura-ajuda" aria-live="polite">Basta escrever o começo do nome; acentos não fazem diferença.</p>
+          <ul class="procura-res" id="procura-res"></ul>
+        </section>
         <section class="hoje" aria-labelledby="t-hoje">
           <h2 id="t-hoje" class="sr">Planta de hoje</h2>
           <div class="hoje-grade">
@@ -230,6 +254,7 @@
         ${f ? `<section class="bloco"><h2>Três coisas para saber</h2><ul class="topicos">${f.fatos.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
           <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
           ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
+        ${fichaArvore(p)}
         ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2>${w.n ? `<p class="nota-atlas"><b>Nota do atlas:</b> ${esc(w.n)}</p>` : ""}<p>${esc(w.t)}</p>
           <p class="nota">${w.a ? "Trecho adaptado do verbete" : "Trecho do verbete"} <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}
         ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
@@ -304,7 +329,7 @@
              <p>No iPhone ou iPad, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>`}
           <p class="nota">Na primeira visita, o atlas guarda no aparelho todas as pranchas e textos (cerca de 200 MB). Depois disso, funciona inteiro mesmo sem internet.</p><p class="nota" id="estado-offline" aria-live="polite"></p></section>
         <section class="bloco"><h2>Sobre o atlas</h2>
-          <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas, gravuras e pinturas antigas, em domínio público ou sob licença livre, reunidas no Wikimedia Commons.</p>
+          <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). A “Ficha da árvore” das espécies brasileiras resume dados da coleção <i>Espécies Arbóreas Brasileiras</i>, de Paulo Ernani Ramalho Carvalho (Embrapa). As ilustrações são pranchas botânicas, gravuras e pinturas antigas, em domínio público ou sob licença livre, reunidas no Wikimedia Commons.</p>
           <a class="botao" href="#/creditos">Ver os créditos das imagens</a></section>` };
     },
     creditos() {
@@ -344,9 +369,44 @@
     if (ultimaRota !== null) { window.scrollTo(0, 0); const h = main.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     ultimaRota = location.hash;
     if ($("#busca")) ligaFiltros();
+    if ($("#procura")) ligaProcuraInicio();
   }
   window.addEventListener("hashchange", rota);
 
+  /* procura por nome popular, outros nomes ou nome científico, com ordem de relevância */
+  const chaveProcura = new Map(CAT.map(p => [p.id, { n: norm(p.n), c: norm(p.c), a: (p.a || []).map(norm), o: norm(p.f + " " + p.o) }]));
+  function procura(texto, limite) {
+    const q = norm(texto).trim().replace(/\s+/g, " "); if (q.length < 2) return [];
+    const ini = (t) => t.startsWith(q) ? 0 : (" " + t).includes(" " + q) || ("-" + t).includes("-" + q) ? 1 : t.includes(q) ? 2 : 9;
+    const r = [];
+    CAT.forEach(p => {
+      const k = chaveProcura.get(p.id);
+      let nota = Math.min(ini(k.n), ini(k.c) + 0.5), outro = null;
+      k.a.forEach((x, i) => { const v = ini(x) + 0.3; if (v < nota) { nota = v; outro = p.a[i]; } });
+      if (nota > 2.5 && k.o.includes(q)) nota = 5;
+      if (nota < 9) r.push({ p, nota, outro });
+    });
+    r.sort((x, y) => x.nota - y.nota || x.p.n.localeCompare(y.p.n, "pt"));
+    /* se há nomes que começam com o texto procurado, deixa de fora os que só o contêm no meio */
+    const bons = r.filter(x => x.nota < 2), lista = bons.length ? bons : r;
+    return limite ? lista.slice(0, limite) : lista;
+  }
+  function ligaProcuraInicio() {
+    const inp = $("#procura"), res = $("#procura-res"), ajuda = $("#procura-ajuda"), limpa = $("#procura-limpa");
+    const LIM = 8; let t = null;
+    function mostra() {
+      const txt = inp.value.trim(); limpa.hidden = !txt;
+      if (norm(txt).length < 2) { res.innerHTML = ""; ajuda.textContent = "Basta escrever o começo do nome; acentos não fazem diferença."; return; }
+      const todos = procura(txt), r = todos.slice(0, LIM);
+      res.innerHTML = r.map(({ p, outro }) => `<li><a href="#/planta/${p.id}"><span class="mini">${imgTag(p.i, "p", "")}</span><span class="txt"><strong>${esc(p.n)}</strong><span class="cientifico">${esc(p.c)}</span>${outro ? `<span class="nota">também chamada ${esc(outro)}</span>` : ""}</span></a></li>`).join("") +
+        (todos.length > LIM ? `<li class="ver-todas"><a href="#/plantas" data-q="${esc(txt)}">Ver as ${todos.length} plantas encontradas ${svg("seguir")}</a></li>` : "");
+      ajuda.textContent = todos.length ? `${plural(todos.length, "planta encontrada", "plantas encontradas")}.` : `Nenhuma planta com “${txt}”. Tente só o começo do nome.`;
+    }
+    inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(mostra, 120); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const a = res.querySelector("a"); if (a) { if (a.dataset.q) guarda.gravar("filtros", { q: a.dataset.q }); location.hash = a.getAttribute("href"); } } });
+    limpa.addEventListener("click", () => { inp.value = ""; mostra(); inp.focus(); });
+    res.addEventListener("click", e => { const a = e.target.closest("a[data-q]"); if (a) guarda.gravar("filtros", { q: a.dataset.q }); });
+  }
   function ligaFiltros() {
     const inp = $("#busca"), fb = $("#f-bioma"), ff = $("#f-familia"), fo = $("#f-ordem"), res = $("#resultado"), cont = $("#contagem");
     const salvo = guarda.ler("filtros", {});
@@ -356,8 +416,8 @@
     let sorte = null;
     function filtra() {
       const q = norm(inp.value.trim());
-      let lista = CAT.filter(p => (!fb.value || p.b.includes(fb.value)) && (!ff.value || p.f === ff.value) &&
-        (!q || norm(p.n + " " + p.c + " " + p.f + " " + p.o).includes(q)));
+      const achadas = q ? new Set(procura(inp.value).map(r => r.p.id)) : null;
+      let lista = CAT.filter(p => (!fb.value || p.b.includes(fb.value)) && (!ff.value || p.f === ff.value) && (!achadas || achadas.has(p.id)));
       if (fo.value === "sorte") { if (!sorte) sorte = new Map(embaralha(CAT).map((p, i) => [p.id, i])); lista.sort((a, b) => sorte.get(a.id) - sorte.get(b.id)); }
       else lista.sort(ordAlfa);
       guarda.gravar("filtros", { q: inp.value, b: fb.value, f: ff.value });

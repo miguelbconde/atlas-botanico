@@ -420,7 +420,7 @@
   "principal": true,
   "src": "nov/pupunha.jpg",
   "file": "(Pupunha), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -460,7 +460,7 @@
   "principal": true,
   "src": "nov/andiroba.jpg",
   "file": "(Yandiróba), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "No original, “yandiróba”, grafia antiga do nome tupi. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -470,7 +470,7 @@
   "principal": true,
   "src": "nov/embauba.jpg",
   "file": "(Cecropia peltata, Linn.)., da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "Na aquarela, Cecropia peltata, uma das embaúbas. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -490,7 +490,7 @@
   "principal": true,
   "src": "nov/bacaba~2.jpg",
   "file": "(Oenocarpus bacaba) (2), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -500,7 +500,7 @@
   "principal": true,
   "src": "nov/piacava.jpg",
   "file": "(Leopoldimia piassaba), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "No original, Leopoldinia escrito “Leopoldimia”. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -510,7 +510,7 @@
   "principal": true,
   "src": "nov/abiu.jpg",
   "file": "(Lucuma caimito), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "No original, Lucuma caimito, nome antigo do abiu. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -519,7 +519,7 @@
   "id": "andiroba",
   "src": "nov/andiroba~2.jpg",
   "file": "(Carapa), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "O fruto aberto e as sementes. Identificado no original apenas pelo gênero, Carapa. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -537,7 +537,7 @@
   "id": "bacaba",
   "src": "nov/bacaba.jpg",
   "file": "(Oenocarpus bacaba) (1), da Coleção Brasiliana Iconográfica.jpg",
-  "autor": "José Joaquim Freire",
+  "autor": "Joaquim José Codina",
   "ano": "c. 1785–1792",
   "legenda": "Cachos de flores e de frutos. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
@@ -549,6 +549,213 @@
   "autor": "José Joaquim Freire",
   "ano": "c. 1785–1792",
   "legenda": "Na mesma folha, frutos do cumaru e de um Chrysophyllum. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:guanandi": {
+  "id": "guanandi",
+  "principal": true,
+  "src": "nov2/guanandi.jpg",
+  "file": "(Calophyllum brasiliense), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:taxi-branco": {
+  "id": "taxi-branco",
+  "principal": true,
+  "src": "nov2/taxi-branco.jpg",
+  "file": "(Sclerobium paniculatum), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Sclerobium paniculatum, nome antigo do taxi-branco. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:pau-de-rosas": {
+  "id": "pau-de-rosas",
+  "principal": true,
+  "src": "nov2/pau-de-rosas.jpg",
+  "file": "(Physocalyma florida, Pohl.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Physocalymma florida (escrito “Physocalyma”), nome antigo do pau-de-rosas. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:anani": {
+  "id": "anani",
+  "principal": true,
+  "src": "nov2/anani.jpg",
+  "file": "(Moronocea coccinea, Aubl.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Moronobea coccinea (escrito “Moronocea”), nome antigo do anani. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:sorva": {
+  "id": "sorva",
+  "principal": true,
+  "src": "nov2/sorva.jpg",
+  "file": "(Couma macrocarpa), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:jeniparana": {
+  "id": "jeniparana",
+  "principal": true,
+  "src": "nov2/jeniparana.jpg",
+  "file": "(Gustavia Augusta), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:sucuuba": {
+  "id": "sucuuba",
+  "principal": true,
+  "src": "nov2/sucuuba.jpg",
+  "file": "(Himatanthus sucuuba, Woods.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:trapia": {
+  "id": "trapia",
+  "principal": true,
+  "src": "nov2/trapia.jpg",
+  "file": "(Crataeva tapia, Linn.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Crataeva, grafia antiga de Crateva. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:maraja": {
+  "id": "maraja",
+  "principal": true,
+  "src": "nov2/maraja.jpg",
+  "file": "(Bactris Maraja, Mart.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:pepino-do-mato": {
+  "id": "pepino-do-mato",
+  "principal": true,
+  "src": "nov2/pepino-do-mato~2.jpg",
+  "file": "(Ambelania tenniflora, Müll), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Ambelania tenuiflora (escrito “tenniflora”), nome antigo do pepino-do-mato. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:pau-roxo": {
+  "id": "pau-roxo",
+  "principal": true,
+  "src": "nov2/pau-roxo.jpg",
+  "file": "(Peltogyne densiflora, Spr.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:mussambe": {
+  "id": "mussambe",
+  "principal": true,
+  "src": "nov2/mussambe.jpg",
+  "file": "(Cleome spinosa, Wilh.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Cleome spinosa, nome antigo do mussambê. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:chicha": {
+  "id": "chicha",
+  "principal": true,
+  "src": "nov2/chicha.jpg",
+  "file": "(Sterculia chicha), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:mutamba": {
+  "id": "mutamba",
+  "principal": true,
+  "src": "nov2/mutamba.jpg",
+  "file": "(Gnozuma), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Identificado no original como “Gnozuma”, grafia de Guazuma, o gênero da mutamba; a espécie não é indicada. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:cupuacu": {
+  "id": "cupuacu",
+  "principal": true,
+  "src": "nov2/theo1.jpg",
+  "file": "(Theobroma) (1), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Na folha, “Fructus arboris Cupuaçú”: o fruto do cupuaçu, inteiro e cortado; o catálogo registra apenas o gênero, Theobroma. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:chanana": {
+  "id": "chanana",
+  "principal": true,
+  "src": "nov2/chanana.jpg",
+  "file": "(Turnera ulmifolia, Linn.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:lombrigueira": {
+  "id": "lombrigueira",
+  "principal": true,
+  "src": "nov2/lombrigueira.jpg",
+  "file": "(Spigelia anthelmintica, L.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Spigelia anthelmintica, variante do nome Spigelia anthelmia. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "sorva~2": {
+  "id": "sorva",
+  "src": "nov2/sorva~2.jpg",
+  "file": "(Coumo utilis Muell), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "Uma parente próxima, a sorvinha (Couma utilis). Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "pepino-do-mato": {
+  "id": "pepino-do-mato",
+  "src": "nov2/pepino-do-mato.jpg",
+  "file": "(Ambelania tenuiflora, Aubl.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "O fruto inteiro e cortado, com o nome “pepino do mato” escrito na folha. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:sapucaia": {
+  "id": "sapucaia",
+  "principal": true,
+  "src": "nov2/lec1.jpg",
+  "file": "(Lecythis) (1), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "Uma sapucaia, com o fruto em forma de pote; o original indica apenas o gênero, Lecythis. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "lec4": {
+  "id": "sapucaia",
+  "src": "nov2/lec4.jpg",
+  "file": "(Lecythis) (4), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Outra Lecythis, com o fruto aberto e a tampa; a espécie não é indicada. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
   "licenca": "Domínio público"
  }
 }
