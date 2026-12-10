@@ -343,3 +343,14 @@ a,button,summary,select,input,label{touch-action:manipulation;-webkit-tap-highli
   .contemplar .controles.baixo{grid-row:5;padding-top:0}
   .contemplar .slide{padding:1rem 0 1rem 1.5rem}
 }
+
+/* ---------- retrato da árvore inteira ---------- */
+.retrato-arvore{margin:1.4rem 0 0}
+.titulo-retrato{display:flex;align-items:center;gap:.45rem;font-family:"Fraunces",Georgia,serif;font-size:1.15rem;color:var(--tinta);padding:0 .2rem .5rem}
+.titulo-retrato svg{width:1.3em;height:1.3em;color:var(--anil)}
+.retrato-arvore .moldura{display:block;width:100%;padding:.7rem;border:0;cursor:zoom-in;background:var(--folha);
+  box-shadow:var(--sombra);border-radius:3px;outline:1px solid var(--fio);outline-offset:-.35rem}
+.retrato-arvore .moldura img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain}
+.retrato-arvore .credito{padding-left:.2rem}
+@media (min-width:900px){.lado-prancha .retrato-arvore .moldura img{max-height:calc(100svh - 12rem)}}
+.lado-prancha:has(.retrato-arvore){position:static}

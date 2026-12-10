@@ -52,6 +52,7 @@
     termometro: '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/>',
     gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
     mapa: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    arvore: '<path d="M12 21v-6"/><path d="M12 15c-4.5 0-7-2.6-7-5.6 0-2.4 1.8-4 3.6-4.2C9.3 3.4 10.6 2.5 12 2.5s2.7.9 3.4 2.7c1.8.2 3.6 1.8 3.6 4.2 0 3-2.5 5.6-7 5.6z"/><path d="M12 15l-2.5-2.5M12 13l2.5-2.5"/>',
     globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
   };
   const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
@@ -92,6 +93,15 @@
     </figure>`;
   };
 
+  /* retrato da árvore inteira (gravura ou pintura antiga), quando existe */
+  const chaveArvore = p => IMG["arv-" + p.id] ? "arv-" + p.id : null;
+  const retratoArvore = p => {
+    const k = chaveArvore(p); if (!k) return "";
+    return `<figure class="retrato-arvore">
+      <figcaption class="titulo-retrato">${svg("arvore")} A árvore inteira</figcaption>
+      <button class="moldura" data-lupa="${p.id}" data-img="${k}" aria-label="Ampliar o retrato da árvore: ${esc(p.n)}">${imgTag(k, "g", "A árvore inteira: " + p.n)}</button>
+      <p class="credito">${credito(k)}</p></figure>`;
+  };
   const cartaoPlanta = p => `<li><a href="#/planta/${p.id}"><div class="mini">${imgTag(p.i, "p", "")}</div><strong>${esc(p.n)}</strong><span class="cientifico nota">${esc(p.c)}</span></a></li>`;
   const gradePranchas = lista => `<ul class="pranchas">${lista.map(cartaoPlanta).join("")}</ul>`;
 
@@ -193,6 +203,7 @@
         <div class="planta-grade"><div class="lado-prancha">
         ${folhaHerbario(p)}
         <p class="credito">Ilustração: ${credito(p.i)}</p>
+        ${retratoArvore(p)}
         </div><div class="lado-texto">
         <header class="cabeca-planta"><h1>${esc(p.n)}</h1><div class="cientifico">${esc(p.c)}</div></header>
         <div class="linha-botoes">
@@ -275,7 +286,7 @@
              <p>No iPhone ou iPad, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>`}
           <p class="nota">Na primeira visita, o atlas guarda no aparelho todas as pranchas e textos (cerca de 200 MB). Depois disso, funciona inteiro mesmo sem internet.</p><p class="nota" id="estado-offline" aria-live="polite"></p></section>
         <section class="bloco"><h2>Sobre o atlas</h2>
-          <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas e pinturas antigas em domínio público, reunidas no Wikimedia Commons.</p>
+          <p>Textos escritos para este atlas. Os biomas seguem o IBGE (Brasil) e o WWF (mundo). As ilustrações são pranchas botânicas, gravuras e pinturas antigas, em domínio público ou sob licença livre, reunidas no Wikimedia Commons.</p>
           <a class="botao" href="#/creditos">Ver os créditos das imagens</a></section>` };
     },
     creditos() {
@@ -283,9 +294,12 @@
       CAT.forEach(p => { const v = IMG[p.i]; if (!v) return; (grupos[v.autor] = grupos[v.autor] || []).push(p); });
       const obras = Object.entries(grupos).sort((a, b) => b[1].length - a[1].length);
       const paisagens = B.filter(b => IMG["bio-" + b.id]);
+      const arvores = CAT.filter(p => IMG["arv-" + p.id]).sort(ordAlfa);
       return { titulo: "Créditos", nav: "", html: `${voltar()}<h1 style="margin:.6rem 0 1rem">Créditos das imagens</h1>
-        <p>Todas as imagens estão em domínio público e foram reunidas no Wikimedia Commons. Toque em um nome para ver o arquivo original.</p>
+        <p>As imagens estão em domínio público, salvo as indicadas com licença Creative Commons (com crédito ao acervo de origem). Todas foram reunidas no Wikimedia Commons. Toque em um nome para ver o arquivo original.</p>
         <section class="bloco"><h2>Paisagens dos biomas</h2><ul class="creditos">${paisagens.map(b => `<li><b>${esc(b.nome)}</b> — ${credito("bio-" + b.id)} <a href="${esc(IMG["bio-" + b.id].fonte)}" rel="noopener" target="_blank">original</a></li>`).join("")}</ul></section>
+        ${arvores.length ? `<details class="bloco obra"><summary><b>Retratos das árvores</b> — ${plural(arvores.length, "imagem", "imagens")}</summary>
+          <ul class="creditos">${arvores.map(p => `<li><a href="${esc(IMG["arv-" + p.id].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a> — ${credito("arv-" + p.id)}</li>`).join("")}</ul></details>` : ""}
         ${obras.map(([obra, ps]) => `<details class="bloco obra"><summary><b>${esc(obra)}</b> — ${plural(ps.length, "prancha", "pranchas")}</summary>
           <ul class="creditos">${ps.sort(ordAlfa).map(p => `<li><a href="${esc(IMG[p.i].fonte)}" rel="noopener" target="_blank">${esc(p.n)}</a>${IMG[p.i].ano ? ", " + esc(IMG[p.i].ano) : ""}</li>`).join("")}</ul></details>`).join("")}` };
     }
@@ -356,7 +370,7 @@
       favs = ja ? favs.filter(x => x !== id) : [...favs, id]; guarda.gravar("favoritas", favs);
       t.setAttribute("aria-pressed", !ja); t.querySelector("span").textContent = !ja ? "Está nas favoritas" : "Guardar nas favoritas";
     }
-    else if (t.dataset.lupa) abreLupa(t.dataset.lupa);
+    else if (t.dataset.lupa) abreLupa(t.dataset.lupa, t.dataset.img);
     else if (t.dataset.ajuste) {
       ajustes[t.dataset.ajuste] = t.dataset.valor; guarda.gravar("ajustes", ajustes); aplicaAjustes();
       t.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t));
@@ -370,14 +384,14 @@
   /* lupa: aproximar com dois dedos, roda do mouse ou botões; arrastar com um dedo */
   let lupaAberta = null;
   function fechaLupa() { if (lupaAberta) { lupaAberta.remove(); lupaAberta = null; if (!camada) document.body.style.overflow = ""; } }
-  function abreLupa(id) {
-    const p = pl(id); if (!p) return; const im = IMG[p.i]; if (!im) return;
+  function abreLupa(id, chave) {
+    const p = pl(id); if (!p) return; const ehArvore = !!(chave && IMG[chave]); const im = IMG[ehArvore ? chave : p.i]; if (!im) return;
     fechaLupa();
     const div = document.createElement("div");
     div.className = "lupa"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Ilustração ampliada de " + p.n);
     div.innerHTML = `<div class="lupa-topo"><div><strong>${esc(p.n)}</strong><span class="nota dica-lupa">Afaste dois dedos para aproximar. Arraste com um dedo.</span></div>
         <button class="botao cheio" data-z="x">${svg("fechar")} Fechar</button></div>
-      <div class="area"><img src="${im.z || im.g}" alt="Ilustração botânica de ${esc(p.n)}" draggable="false"></div>
+      <div class="area"><img src="${im.z || im.g}" alt="${ehArvore ? "A árvore inteira: " : "Ilustração botânica de "}${esc(p.n)}" draggable="false"></div>
       <div class="controles"><button class="botao" data-z="-" aria-label="Afastar">${svg("menos")}</button>
         <button class="botao" data-z="0">Ver inteira</button>
         <button class="botao" data-z="+" aria-label="Aproximar">${svg("mais")}</button></div>`;

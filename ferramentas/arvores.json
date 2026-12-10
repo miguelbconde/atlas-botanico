@@ -1,0 +1,597 @@
+{
+ "sumauma": {
+  "sp": "Ceiba pentandra",
+  "src": "trop/V0043228.jpg",
+  "file": "Kapok or silk cotton tree (Ceiba pentandra) growing by a vil Wellcome V0043228.jpg",
+  "autor": "Paul Lauters, a partir de Pierre-Jacques Benoit",
+  "ano": "c. 1839",
+  "legenda": "Sumaúma junto a uma aldeia do Suriname. Litografia colorida",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "baoba": {
+  "sp": "Adansonia digitata",
+  "src": "trop/V0043025.jpg",
+  "file": "Baobab tree (Adansonia digitata L.) with swollen trunk. Lith Wellcome V0043025.jpg",
+  "autor": "Robert McCormick",
+  "ano": "1884",
+  "legenda": "O baobá de Porto Praia, Cabo Verde. Litografia",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "artocarpus-altilis": {
+  "sp": "Artocarpus altilis",
+  "src": "trop/V0043227.jpg",
+  "file": "Breadfruit tree (Artocarpus altilis) in tropical landscape. Wellcome V0043227.jpg",
+  "autor": "William Daniell",
+  "ano": "c. 1809",
+  "legenda": "Fruta-pão numa paisagem tropical. Água-tinta colorida",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "caryota-urens": {
+  "sp": "Caryota urens",
+  "src": "trop/V0043429.jpg",
+  "file": "Old trunk of a toddy palm tree (Caryota urens). Watercolor b Wellcome V0043429.jpg",
+  "autor": "Hermann von Schlagintweit",
+  "ano": "",
+  "legenda": "Tronco antigo da palmeira-de-sagu, na Índia. Aquarela",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "cafe": {
+  "sp": "Coffea arabica",
+  "src": "trop/V0043220.jpg",
+  "file": "Coffee tree (Coffea arabica). Line engraving by H. Burgh, c. Wellcome V0043220.jpg",
+  "autor": "H. Burgh, para Jean de La Roque",
+  "ano": "c. 1726",
+  "legenda": "O cafeeiro, desenhado na Arábia. Gravura",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "juglans-regia": {
+  "sp": "Juglans regia",
+  "src": "trop/V0043946.jpg",
+  "file": "Two old walnut trees (Juglans regia) growing by a country la Wellcome V0043946.jpg",
+  "autor": "George Barnard",
+  "ano": "c. 1849",
+  "legenda": "Duas nogueiras velhas à beira de uma estrada. Litografia",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "castanea-sativa": {
+  "sp": "Castanea sativa",
+  "src": "trop/V0043161.jpg",
+  "file": "Spanish chestnut tree (Castanea sativa) and cypress tree (Cu Wellcome V0043161.jpg",
+  "autor": "John Laporte",
+  "ano": "c. 1796",
+  "legenda": "Castanheiro (à esquerda de um cipreste). Água-forte com água-tinta",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": [
+   0,
+   0,
+   0.62,
+   1
+  ]
+ },
+ "platanus-orientalis": {
+  "sp": "Platanus orientalis",
+  "src": "trop/V0043126.jpg",
+  "file": "Plane tree (Platanus orientalis L.) in Rycot Park, Oxfordshi Wellcome V0043126.jpg",
+  "autor": "William Delamotte",
+  "ano": "1806",
+  "legenda": "Plátano no parque de Rycot, Inglaterra. Água-forte",
+  "licenca": "Wellcome Collection, CC BY 4.0",
+  "crop": null
+ },
+ "areca-catechu": {
+  "sp": "Areca catechu",
+  "src": "trop/Areca_or_Betel.jpg",
+  "file": "Marianne North (1830-1890) - Areca or Betel-Nut Palm, Singapore - MN583 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1876",
+  "legenda": "Palmeira-de-areca em Singapura. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "arenga-pinnata": {
+  "sp": "Arenga pinnata",
+  "src": "trop/Sugar_Palms.jpg",
+  "file": "Marianne North (1830-1890) - Volcanoes from Temangong with Sugar Palms in the Foreground, Java - MN686 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1876",
+  "legenda": "Palmeiras-de-açúcar diante dos vulcões de Java. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": [
+   0,
+   0,
+   0.45,
+   1
+  ]
+ },
+ "ficus-elastica": {
+  "sp": "Ficus elastica",
+  "src": "trop/Avenue_of_Indian_Rubber.jpg",
+  "file": "Marianne North (1830-1890) - Avenue of Indian Rubber Trees at Peradeniya, Ceylon - MN260 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1877",
+  "legenda": "Alameda de falsas-seringueiras em Peradeniya, Ceilão. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "phoenix-dactylifera": {
+  "sp": "Phoenix dactylifera",
+  "src": "trop/Date_Palm_and_Hut.jpg",
+  "file": "Marianne North (1830-1890) - Date Palm and Hut near Craigton, Jamaica - MN157 - Marianne North Gallery, Royal Botanic Gardens, Kew.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1872",
+  "legenda": "Tamareira junto a uma cabana na Jamaica. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "dracaena-draco": {
+  "sp": "Dracaena draco",
+  "src": "trop/Dragon_Tree_at_Orotava.jpg",
+  "file": "Marianne North (1830-1890) - Dragon Tree at Orotava, Teneriffe - MN506 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "1875",
+  "legenda": "Dragoeiro em Orotava, Tenerife. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "plumeria-rubra": {
+  "sp": "Plumeria rubra",
+  "src": "trop/Frangipani_Trees.jpg",
+  "file": "Marianne North (1830-1890) - Hindu Idols and Frangipani Trees at Singosari, Java - MN674 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1876",
+  "legenda": "Jasmins-mangas entre estátuas hindus em Singosari, Java. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "elaeis-guineensis": {
+  "sp": "Elaeis guineensis",
+  "src": "trop/Oil_Palm_at_Tijuca.jpg",
+  "file": "Marianne North (1830-1890) - Oil Palm at Tijuca, Brazil - MN94 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1873",
+  "legenda": "Dendezeiro na Tijuca, Rio de Janeiro. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "araucaria-araucana": {
+  "sp": "Araucaria araucana",
+  "src": "trop/Puzzle_Monkey.jpg",
+  "file": "Marianne North (1830-1890) - Puzzle-Monkey Trees and Guanacos, Chili - MN4 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "1884",
+  "legenda": "Araucárias-do-chile e guanacos. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "cocos-nucifera": {
+  "sp": "Cocos nucifera",
+  "src": "trop/Study_of_Cocoanut_Palm_MN174.jpg",
+  "file": "Marianne North (1830-1890) - Study of Cocoanut Palm - MN174 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "",
+  "legenda": "Estudo de coqueiro. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "ravenala-madagascariensis": {
+  "sp": "Ravenala madagascariensis",
+  "src": "trop/Traveller.jpg",
+  "file": "Marianne North (1830-1890) - Study of the Traveller's Tree of Madagascar in the Botanic Garden of Rio, Brazil - MN58 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "c. 1873",
+  "legenda": "Árvore-do-viajante no Jardim Botânico do Rio de Janeiro. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "quercus-suber": {
+  "sp": "Quercus suber",
+  "src": "trop/Cork_Trees.jpg",
+  "file": "Marianne North (1830-1890) - Cork Trees at Cintra near Lisbon - MN353 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "",
+  "legenda": "Sobreiros em Sintra, Portugal. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "eucalyptus-globulus": {
+  "sp": "Eucalyptus globulus",
+  "src": "trop/Blue_Gum_Trees_Silver.jpg",
+  "file": "Marianne North (1830-1890) - Blue Gum Trees, Silver Wattle and Sassafras on the Huon Road, Tasmania - MN725 - Marianne North Gallery.jpg",
+  "autor": "Marianne North",
+  "ano": "1881",
+  "legenda": "Eucaliptos na estrada do Huon, Tasmânia. Óleo sobre papel",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "buriti": {
+  "sp": "Mauritia flexuosa",
+  "src": "trop/Mauritia_vinifera.jpg",
+  "file": "(Mauritia vinifera), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Carl F. P. von Martius, Historia naturalis palmarum",
+  "ano": "1823–1850",
+  "legenda": "O buriti, com o fruto. Litografia colorida",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "pimenta-dioica": {
+  "sp": "Pimenta dioica",
+  "src": "trop/Penny_Magazine_1834_281.jpg",
+  "file": "Penny Magazine 1834 281 Pimento or Allspice-Tree.jpg",
+  "autor": "The Penny Magazine",
+  "ano": "1834",
+  "legenda": "A pimenteira-da-jamaica. Xilogravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "seringueira": {
+  "sp": "Hevea brasiliensis",
+  "src": "trop/R_colte_du_caoutchouc.jpg",
+  "file": "Les merveilles de l'industrie, 1873 \"Récolte du caoutchouc dans une forêt des bords de l'Amazone au Brésil\". (4726554087).jpg",
+  "autor": "Louis Figuier, Les merveilles de l'industrie",
+  "ano": "1873",
+  "legenda": "Coleta do látex numa floresta à beira do Amazonas. Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "carvalho": {
+  "sp": "Quercus robur",
+  "src": "loudon/L_Quercus_robur.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19561878770).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "pinheiro": {
+  "sp": "Pinus sylvestris",
+  "src": "loudon/L_Pinus_sylvestris.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19723629226).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "abies-alba": {
+  "sp": "Abies alba",
+  "src": "loudon/L_Abies_alba.jpg",
+  "file": "Arboretum et fruticetum Britannicum - Abies alba (19127391974).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "fagus-sylvatica": {
+  "sp": "Fagus sylvatica",
+  "src": "loudon/L_Fagus_sylvatica.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19128736703).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "fraxinus-ornus": {
+  "sp": "Fraxinus ornus",
+  "src": "loudon/L_Fraxinus_ornus.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19754873711).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "malus-domestica": {
+  "sp": "Malus domestica",
+  "src": "loudon/L_Malus_domestica.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19127482774).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "picea-abies": {
+  "sp": "Picea abies",
+  "src": "loudon/L_Picea_abies.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19562582568).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "populus-nigra": {
+  "sp": "Populus nigra",
+  "src": "loudon/L_Populus_nigra.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19723619546).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "prunus-cerasus": {
+  "sp": "Prunus cerasus",
+  "src": "loudon/L_Prunus_cerasus.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (14597268378).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "prunus-dulcis": {
+  "sp": "Prunus dulcis",
+  "src": "loudon/L_Prunus_dulcis.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19129386773).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "quercus-petraea": {
+  "sp": "Quercus petraea",
+  "src": "loudon/L_Quercus_petraea.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19723741776).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "tilia-cordata": {
+  "sp": "Tilia cordata",
+  "src": "loudon/L_Tilia_cordata.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19562216788).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "prunus-avium": {
+  "sp": "Prunus avium",
+  "src": "loudon/L_Prunus_avium.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (14760917346).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "acer-campestre": {
+  "sp": "Acer campestre",
+  "src": "loudon/L_Acer_campestre.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19750394465).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "acer-platanoides": {
+  "sp": "Acer platanoides",
+  "src": "loudon/L_Acer_platanoides.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19750331845).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "aesculus-hippocastanum": {
+  "sp": "Aesculus hippocastanum",
+  "src": "loudon/L_Aesculus_hippocastanum.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (14766178182).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "alnus-glutinosa": {
+  "sp": "Alnus glutinosa",
+  "src": "loudon/L_Alnus_glutinosa.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19754535691).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "betula-pendula": {
+  "sp": "Betula pendula",
+  "src": "loudon/L_Betula_pendula.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19127310604).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "carpinus-betulus": {
+  "sp": "Carpinus betulus",
+  "src": "loudon/L_Carpinus_betulus.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19563819489).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "fraxinus-excelsior": {
+  "sp": "Fraxinus excelsior",
+  "src": "loudon/L_Fraxinus_excelsior.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19742931112).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "populus-tremula": {
+  "sp": "Populus tremula",
+  "src": "loudon/L_Populus_tremula.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19561763800).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "prunus-padus": {
+  "sp": "Prunus padus",
+  "src": "loudon/L_Prunus_padus.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19749828755).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "prunus-persica": {
+  "sp": "Prunus persica",
+  "src": "loudon/L_Prunus_persica.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19127193254).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "pyrus-communis": {
+  "sp": "Pyrus communis",
+  "src": "loudon/L_Pyrus_communis.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (14760989126).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "salix-alba": {
+  "sp": "Salix alba",
+  "src": "loudon/L_Salix_alba.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19127198844).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "sorbus-aucuparia": {
+  "sp": "Sorbus aucuparia",
+  "src": "loudon/L_Sorbus_aucuparia.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19742857462).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "magnolia-grandiflora": {
+  "sp": "Magnolia grandiflora",
+  "src": "loudon/L_Magnolia_grandiflora.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (14579758180).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1838",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "quercus-ilex": {
+  "sp": "Quercus ilex",
+  "src": "loudon/L_Quercus_ilex.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19561564808).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "liriodendron-tulipifera": {
+  "sp": "Liriodendron tulipifera",
+  "src": "loudon/L_Liriodendron_tulipifera.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19127677854).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "sassafras-albidum": {
+  "sp": "Sassafras albidum",
+  "src": "loudon/L_Sassafras_albidum.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (14780841151).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "chamaerops-humilis": {
+  "sp": "Chamaerops humilis",
+  "src": "loudon/L_Chamaerops_humilis.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19563537868).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "larix-decidua": {
+  "sp": "Larix decidua",
+  "src": "loudon/L_Larix_decidua.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19129081073).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "ilex-aquifolium": {
+  "sp": "Ilex aquifolium",
+  "src": "loudon/L_Ilex_aquifolium.jpg",
+  "file": "Arboretum et fruticetum britannicum; or, The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described; (19562460610).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1854",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "ulmus-glabra": {
+  "sp": "Ulmus glabra",
+  "src": "loudon/L_Ulmus_glabra.jpg",
+  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (19563029979).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "pinus-nigra": {
+  "sp": "Pinus nigra",
+  "src": "loudon/L_Pinus_nigra.jpg",
+  "file": "Arboretum et fruticetum Britannicum - Pinus nigra (19127256204).jpg",
+  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
+  "ano": "1844",
+  "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ }
+}
