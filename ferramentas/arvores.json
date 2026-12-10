@@ -474,16 +474,6 @@
   "licenca": "Domínio público",
   "crop": null
  },
- "pyrus-communis": {
-  "sp": "Pyrus communis",
-  "src": "loudon/L_Pyrus_communis.jpg",
-  "file": "Arboretum et fruticetum britannicum, or - The trees and shrubs of Britain, native and foreign, hardy and half-hardy, pictorially and botanically delineated, and scientifically and popularly described (14760989126).jpg",
-  "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
-  "ano": "1844",
-  "legenda": "Gravura",
-  "licenca": "Domínio público",
-  "crop": null
- },
  "salix-alba": {
   "sp": "Salix alba",
   "src": "loudon/L_Salix_alba.jpg",
@@ -591,6 +581,36 @@
   "autor": "John Claudius Loudon, Arboretum et fruticetum Britannicum",
   "ano": "1844",
   "legenda": "Gravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "anacardium-occidentale": {
+  "sp": "Anacardium occidentale",
+  "src": "trop/Thevet_acaiou.jpg",
+  "file": "Acaïou Thevet 1557 120v.png",
+  "autor": "André Thevet, Les singularitez de la France Antarctique",
+  "ano": "1557",
+  "legenda": "O cajueiro, numa das primeiras imagens de plantas do Brasil. Xilogravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "crescentia-cujete": {
+  "sp": "Crescentia cujete",
+  "src": "trop/Thevet_choyne.jpg",
+  "file": "Choyne Thevet 1557 105r.png",
+  "autor": "André Thevet, Les singularitez de la France Antarctique",
+  "ano": "1557",
+  "legenda": "A cuieira, cujos frutos viram cuias. Xilogravura",
+  "licenca": "Domínio público",
+  "crop": null
+ },
+ "thevetia-peruviana": {
+  "sp": "Thevetia peruviana",
+  "src": "trop/Thevet_ahouai.jpg",
+  "file": "Ahouaï Thevet 1557 66v.png",
+  "autor": "André Thevet, Les singularitez de la France Antarctique",
+  "ano": "1557",
+  "legenda": "O ahouaí, de sementes venenosas, usadas pelos tupinambás em chocalhos. Xilogravura",
   "licenca": "Domínio público",
   "crop": null
  }
