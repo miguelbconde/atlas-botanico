@@ -56,6 +56,7 @@
     termometro: '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/>',
     gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
     mapa: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    colecao: '<path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6M9 11h4"/>',
     arvore: '<path d="M12 21v-6"/><path d="M12 15c-4.5 0-7-2.6-7-5.6 0-2.4 1.8-4 3.6-4.2C9.3 3.4 10.6 2.5 12 2.5s2.7.9 3.4 2.7c1.8.2 3.6 1.8 3.6 4.2 0 3-2.5 5.6-7 5.6z"/><path d="M12 15l-2.5-2.5M12 13l2.5-2.5"/>',
     globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
   };
@@ -95,6 +96,28 @@
         <div class="familia">${esc(p.f)}${bs.length ? "<br>" + esc(bs[0].nome) : ""}</div>
       </figcaption>
     </figure>`;
+  };
+
+  /* Coleções temáticas */
+  const COL = window.COLECOES || [];
+  const colDe = new Map(); // id da planta -> [{col, nota}]
+  COL.forEach(c => c.grupos.forEach(g => g.plantas.forEach(([nome, nota]) => {
+    const p = casaNome(nome); if (!p) return;
+    if (!colDe.has(p.id)) colDe.set(p.id, []);
+    if (!colDe.get(p.id).some(x => x.col === c)) colDe.get(p.id).push({ col: c, nota });
+  })));
+  const plantasCol = c => { const v = new Set(); return c.grupos.flatMap(g => g.plantas.map(([n]) => casaNome(n))).filter(p => p && !v.has(p.id) && v.add(p.id)); };
+  const cartaoColecao = c => {
+    const ps = plantasCol(c).filter(p => IMG[p.i]).slice(0, 3);
+    return `<li><a class="colecao-cartao" href="#/colecao/${c.id}">
+      <span class="mosaico">${ps.map(p => imgTag(p.i, "p", "")).join("")}</span>
+      <span class="texto"><b>${esc(c.nome)}</b><span>${esc(c.frase)}</span><small>${plural(plantasCol(c).length, "planta", "plantas")}</small></span></a></li>`;
+  };
+  const listaColecoes = () => `<ul class="colecoes">${COL.map(cartaoColecao).join("")}</ul>`;
+  const nasColecoes = p => {
+    const cs = colDe.get(p.id); if (!cs) return "";
+    return `<section class="bloco nas-colecoes"><h2>${svg("colecao")} ${cs.length > 1 ? "Nas coleções" : "Na coleção"}</h2><ul>${cs.map(({ col, nota }) =>
+      `<li><a href="#/colecao/${col.id}">${esc(col.nome)}</a>${nota ? `<p>${esc(nota)}</p>` : ""}</li>`).join("")}</ul></section>`;
   };
 
   /* Ficha da árvore: resumo dos dados da coleção Espécies Arbóreas Brasileiras, da Embrapa */
@@ -171,6 +194,10 @@
             </div>
           </div>
         </section>
+        <section class="bloco" aria-labelledby="t-col">
+          <h2 id="t-col">Coleções</h2>
+          ${listaColecoes()}
+        </section>
         <section class="bloco" aria-labelledby="t-br">
           <h2 id="t-br">Os biomas do Brasil</h2>
           ${listaBiomas("brasil")}
@@ -185,6 +212,34 @@
             <a class="botao" href="#/historia">${svg("relogio")} A história das plantas</a>
           </div>
         </section>` };
+    },
+    colecoes() {
+      return { titulo: "Coleções", nav: "inicio", html: `
+        ${voltar()}
+        <h1 style="margin:.4rem 0 .6rem">Coleções</h1>
+        <p class="abertura">Plantas reunidas por lugar ou por tema, para passear pelo atlas de outro jeito.</p>
+        ${listaColecoes()}` };
+    },
+    colecao(id) {
+      const c = COL.find(x => x.id === id); if (!c) return telas.colecoes();
+      const todas = plantasCol(c);
+      const grupo = (g, k) => {
+        const ps = g.plantas.map(([n, nota]) => [casaNome(n), nota, n]);
+        const com = ps.filter(x => x[0]), sem = ps.filter(x => !x[0]);
+        return `<section class="bloco grupo-colecao"><h2>${esc(g.titulo)}</h2>${g.texto ? `<p class="nota">${esc(g.texto)}</p>` : ""}
+          <ul class="itens-colecao">${com.map(([p, nota]) => `<li><a href="#/planta/${p.id}">
+            <span class="mini">${imgTag(p.i, "p", "", 'loading="lazy"')}</span>
+            <span class="txt"><b>${esc(p.n)}</b><i class="cientifico">${esc(p.c)}</i>${nota ? `<span>${esc(nota)}</span>` : ""}</span></a></li>`).join("")}</ul>
+          ${sem.length ? `<p class="nota">Também nesta lista, ainda sem prancha no atlas: ${sem.map(x => `<i>${esc(x[2])}</i>`).join(", ")}.</p>` : ""}</section>`;
+      };
+      return { titulo: c.nome, nav: "inicio", html: `
+        <a class="botao voltar" href="#/colecoes">${svg("voltar")} Coleções</a>
+        <header class="titulo-ambiente"><p class="selo">Coleção</p><h1>${esc(c.nome)}</h1><p>${esc(c.frase)}</p></header>
+        ${c.texto.map(t => `<p class="abertura">${esc(t)}</p>`).join("")}
+        <div class="linha-botoes"><button class="botao" data-folhear-col="${c.id}">${svg("olho")} Folhear as ${todas.length} pranchas</button></div>
+        ${c.grupos.map(grupo).join("")}
+        <p class="nota fonte-colecao">Fonte: ${esc(c.fonte)}</p>
+        <section class="bloco"><h2>Outras coleções</h2><ul class="colecoes">${COL.filter(x => x !== c).map(cartaoColecao).join("")}</ul></section>` };
     },
     biomas() {
       return { titulo: "Biomas", nav: "biomas", html: `
@@ -255,6 +310,7 @@
           <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
           ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
         ${fichaArvore(p)}
+        ${nasColecoes(p)}
         ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2>${w.n ? `<p class="nota-atlas"><b>Nota do atlas:</b> ${esc(w.n)}</p>` : ""}<p>${esc(w.t)}</p>
           <p class="nota">${w.a ? "Trecho adaptado do verbete" : "Trecho do verbete"} <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}
         ${ant ? `<nav class="vizinhos" aria-label="Outras plantas da mesma família">
@@ -436,6 +492,12 @@
   /* ---------- cliques ---------- */
   document.addEventListener("click", e => {
     const t = e.target.closest("button,a"); if (!t) return;
+    if (t.dataset.folhearCol) {
+      const c = COL.find(x => x.id === t.dataset.folhearCol); if (!c) return;
+      ordemCont = plantasCol(c).filter(p => IMG[p.i]); ordemCont.col = c.id; posCont = 0;
+      location.hash = "#/contemplar"; return;
+    }
+    if (t.matches('a[href="#/contemplar"]') && ordemCont && ordemCont.col) { ordemCont = null; posCont = 0; }
     if (t.hasAttribute("data-voltar")) { if (history.length > 1 && ultimaRota) history.back(); else location.hash = "#/"; }
     else if (t.dataset.mais) {
       const id = t.dataset.mais, reg = listasPendentes[id], ul = document.getElementById(id); if (!reg || !ul) return;
