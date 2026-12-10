@@ -149,6 +149,7 @@
           <div class="linha-botoes">
             <a class="botao" href="#/contemplar">${svg("olho")} Folhear as pranchas</a>
             <a class="botao" href="#/plantas">${svg("folhas")} As ${CAT.length.toLocaleString("pt-BR")} plantas</a>
+            <a class="botao" href="#/arvores">${svg("arvore")} Retratos das árvores</a>
             <a class="botao" href="#/historia">${svg("relogio")} A história das plantas</a>
           </div>
         </section>` };
@@ -251,6 +252,14 @@
         </div>
         <p class="nota" id="contagem" aria-live="polite"></p>
         <div id="resultado"></div>` };
+    },
+    arvores() {
+      const lista = CAT.filter(p => IMG["arv-" + p.id]).sort(ordAlfa);
+      return { titulo: "Retratos das árvores", nav: "plantas", html: `
+        ${voltar()}<h1 style="margin:.6rem 0 .4rem">Retratos das árvores</h1>
+        <p class="abertura">${plural(lista.length, "árvore", "árvores")} vistas por inteiro, em gravuras, litografias e pinturas dos séculos XVI a XIX. Toque em uma para abrir a ficha.</p>
+        <ul class="galeria-arvores">${lista.map(p => `<li><a href="#/planta/${p.id}"><div class="quadro">${imgTag("arv-" + p.id, "p", "")}</div>
+          <strong>${esc(p.n)}</strong><span class="nota">${esc(IMG["arv-" + p.id].autor.split(",")[0])}${IMG["arv-" + p.id].ano ? ", " + esc(IMG["arv-" + p.id].ano) : ""}</span></a></li>`).join("")}</ul>` };
     },
     favoritas() {
       const lista = favs.map(pl).filter(Boolean);
