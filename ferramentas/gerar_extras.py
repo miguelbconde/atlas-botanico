@@ -1,6 +1,7 @@
 """Gera as pranchas adicionais das fichas (img/ext/) — entradas ext-<chave> em data/imagens.js e o índice data/extras.js.
 Uso: python3 ferramentas/gerar_extras.py <manifesto.json> <pasta-base-das-fontes>
-Manifesto: {chave: {id, src, file, autor, ano, legenda, licenca, crop?}}; "id" é o id da planta no catálogo.
+Manifesto: {chave: {id, src, file, autor, ano, legenda, licenca, crop?, principal?}}; "id" é o id da planta no catálogo.
+Com "principal": true, a imagem vira a prancha principal da ficha (c-<id>, em img/c/) em vez de prancha adicional.
 As pranchas se somam à prancha principal da ficha; nada é substituído.
 """
 import json, os, sys, urllib.parse
@@ -30,7 +31,9 @@ def apara(im, limiar=70):
 for chave, v in man.items():
     src = os.path.join(base, v["src"])
     if not os.path.exists(src): print("falta", src); continue
-    nome = chave.replace("~", "-")
+    principal = v.get("principal")
+    nome = v["id"] if principal else chave.replace("~", "-")
+    pasta, pref = ("img/c", "c-") if principal else ("img/ext", "ext-")
     im = Image.open(src).convert("RGB")
     if v.get("apara", True): im = apara(im)
     if v.get("crop"):
@@ -39,14 +42,14 @@ for chave, v in man.items():
     def salva(img, arq, maxw, maxh, q):
         img = img.copy(); img.thumbnail((maxw, maxh), Image.LANCZOS)
         img.save(os.path.join(RAIZ, arq), "WEBP", quality=q, method=6); return img.size
-    gw, gh = salva(im, f"img/ext/{nome}.webp", 1000, 1400, 80)
-    pw, ph = salva(im, f"img/ext/{nome}-p.webp", 800, 560, 74)
-    zw, zh = salva(im, f"img/ext/{nome}-z.webp", 1920, 2600, 82)
-    IMG["ext-" + nome] = {"g": f"img/ext/{nome}.webp", "gw": gw, "gh": gh, "p": f"img/ext/{nome}-p.webp", "pw": pw, "ph": ph,
-        "z": f"img/ext/{nome}-z.webp", "zw": zw, "zh": zh, "autor": v["autor"], "ano": v["ano"], "legenda": v["legenda"],
+    gw, gh = salva(im, f"{pasta}/{nome}.webp", 1000, 1400, 80)
+    pw, ph = salva(im, f"{pasta}/{nome}-p.webp", 800, 560, 74)
+    zw, zh = salva(im, f"{pasta}/{nome}-z.webp", 1920, 2600, 82)
+    IMG[pref + nome] = {"g": f"{pasta}/{nome}.webp", "gw": gw, "gh": gh, "p": f"{pasta}/{nome}-p.webp", "pw": pw, "ph": ph,
+        "z": f"{pasta}/{nome}-z.webp", "zw": zw, "zh": zh, "autor": v["autor"], "ano": v["ano"], "legenda": v["legenda"],
         "licenca": v["licenca"], "fonte": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(v["file"].replace(" ", "_"))}
-    EXTRAS.setdefault(v["id"], []).append("ext-" + nome)
-validas = {"ext-" + k.replace("~", "-") for k in man}
+    if not principal: EXTRAS.setdefault(v["id"], []).append("ext-" + nome)
+validas = {"ext-" + k.replace("~", "-") for k, v in man.items() if not v.get("principal")}
 for k in [k for k in IMG if k.startswith("ext-") and k not in validas]: del IMG[k]
 open(p_img, "w", encoding="utf-8").write(pre + json.dumps(IMG, ensure_ascii=False, separators=(",", ":")) + ";\n")
 open(os.path.join(RAIZ, "data/extras.js"), "w", encoding="utf-8").write(

@@ -394,5 +394,161 @@
   "legenda": "Prancha da Flora Brasiliensis (I), com duas espécies vizinhas",
   "licenca": "Domínio público",
   "apara": false
+ },
+ "principal:acai": {
+  "id": "acai",
+  "principal": true,
+  "src": "nov/acai.jpg",
+  "file": "(Euterpe oleracea, Mart.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:jenipapo": {
+  "id": "jenipapo",
+  "principal": true,
+  "src": "nov/jenipapo.jpg",
+  "file": "(Genipa americana, Linn.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:pupunha": {
+  "id": "pupunha",
+  "principal": true,
+  "src": "nov/pupunha.jpg",
+  "file": "(Pupunha), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:mangaba": {
+  "id": "mangaba",
+  "principal": true,
+  "src": "nov/mangaba.jpg",
+  "file": "(Hancormia speciosa, Gom.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "Joaquim José Codina",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Hancornia escrito “Hancormia”. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:bacuri": {
+  "id": "bacuri",
+  "principal": true,
+  "src": "nov/bacuri.jpg",
+  "file": "(Platonia insignis), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:cumaru": {
+  "id": "cumaru",
+  "principal": true,
+  "src": "nov/cumaru.jpg",
+  "file": "(Dipteryse odorata, Will.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Dipteryx escrito “Dipteryse”. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:andiroba": {
+  "id": "andiroba",
+  "principal": true,
+  "src": "nov/andiroba.jpg",
+  "file": "(Yandiróba), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, “yandiróba”, grafia antiga do nome tupi. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:embauba": {
+  "id": "embauba",
+  "principal": true,
+  "src": "nov/embauba.jpg",
+  "file": "(Cecropia peltata, Linn.)., da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Na aquarela, Cecropia peltata, uma das embaúbas. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:murumuru": {
+  "id": "murumuru",
+  "principal": true,
+  "src": "nov/murumuru~2.jpg",
+  "file": "(Astrocaryum Murumuru, M.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:bacaba": {
+  "id": "bacaba",
+  "principal": true,
+  "src": "nov/bacaba~2.jpg",
+  "file": "(Oenocarpus bacaba) (2), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:piacaba": {
+  "id": "piacaba",
+  "principal": true,
+  "src": "nov/piacava.jpg",
+  "file": "(Leopoldimia piassaba), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Leopoldinia escrito “Leopoldimia”. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "principal:abiu": {
+  "id": "abiu",
+  "principal": true,
+  "src": "nov/abiu.jpg",
+  "file": "(Lucuma caimito), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "No original, Lucuma caimito, nome antigo do abiu. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "andiroba~2": {
+  "id": "andiroba",
+  "src": "nov/andiroba~2.jpg",
+  "file": "(Carapa), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "O fruto aberto e as sementes. Identificado no original apenas pelo gênero, Carapa. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "murumuru": {
+  "id": "murumuru",
+  "src": "nov/murumuru.jpg",
+  "file": "(Astrocaryum murumura, Mart.), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Flores e fruto. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "bacaba": {
+  "id": "bacaba",
+  "src": "nov/bacaba.jpg",
+  "file": "(Oenocarpus bacaba) (1), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Cachos de flores e de frutos. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
+ },
+ "cumaru~2": {
+  "id": "cumaru",
+  "src": "nov/cumaru~2.jpg",
+  "file": "(Chrysophyllum e Dipteryx odorata, Wilh), da Coleção Brasiliana Iconográfica.jpg",
+  "autor": "José Joaquim Freire",
+  "ano": "c. 1785–1792",
+  "legenda": "Na mesma folha, frutos do cumaru e de um Chrysophyllum. Aquarela da Viagem Filosófica de Alexandre Rodrigues Ferreira, Biblioteca Nacional",
+  "licenca": "Domínio público"
  }
 }
