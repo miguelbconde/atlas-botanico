@@ -56,6 +56,8 @@
     termometro: '<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/>',
     gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
     mapa: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    cruz: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    alerta: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
     colecao: '<path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6M9 11h4"/>',
     arvore: '<path d="M12 21v-6"/><path d="M12 15c-4.5 0-7-2.6-7-5.6 0-2.4 1.8-4 3.6-4.2C9.3 3.4 10.6 2.5 12 2.5s2.7.9 3.4 2.7c1.8.2 3.6 1.8 3.6 4.2 0 3-2.5 5.6-7 5.6z"/><path d="M12 15l-2.5-2.5M12 13l2.5-2.5"/>',
     globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
@@ -100,6 +102,47 @@
 
   /* Coleções temáticas */
   const COL = window.COLECOES || [];
+  /* Coleção de plantas medicinais, montada a partir de data/medicinal.js */
+  const MED = window.MEDICINAL || {}, NIV = window.MEDICINAL_NIVEIS || {};
+  const medDe = p => MED[p.c] || null;
+  if (Object.keys(MED).length) {
+    const curto = t => { const f = t.split(/(?<=[.!?])\s/)[0]; return f.length > 150 ? f.slice(0, 147).replace(/\s\S*$/, "") + "…" : f; };
+    const grupo = (nivel, titulo, texto) => ({ titulo, texto, plantas: Object.entries(MED).filter(([, m]) => m.n === nivel)
+      .filter(([, m]) => !m.fora).map(([c, m]) => [c, nivel === "remedio" ? "Deu origem a " + curto(m.r).replace(/^./, x => x.toLowerCase()) : curto(m.u)]) });
+    COL.push({
+      id: "medicinais", nome: "Plantas medicinais", frase: "Só as que têm eficácia reconhecida",
+      texto: [
+        "Muitos remédios da farmácia nasceram de plantas, e algumas plantas viraram fitoterápicos aprovados. Esta coleção reúne apenas as que têm algum grau de comprovação: as que deram origem a remédios da medicina e as que estão nas listas oficiais da Anvisa.",
+        "As plantas mais poderosas costumam ser também as mais venenosas. O que cura é o remédio preparado e dosado, não a planta colhida no quintal."
+      ],
+      aviso: true,
+      fonte: "Anvisa, Instrução Normativa nº 2/2014 (listas de medicamentos fitoterápicos e de produtos tradicionais fitoterápicos de registro simplificado); Ministério da Saúde, Relação Nacional de Medicamentos Essenciais (RENAME), elenco de fitoterápicos.",
+      grupos: [
+        grupo("remedio", "Deram origem a remédios", "Plantas de onde a medicina tirou substâncias que viraram remédios. Quase todas são venenosas."),
+        grupo("fitoterapico", "Fitoterápicos de eficácia reconhecida", NIV.fitoterapico ? NIV.fitoterapico[1] : ""),
+        grupo("tradicional", "Uso tradicional reconhecido", NIV.tradicional ? NIV.tradicional[1] : "")
+      ]
+    });
+  }
+  const AVISO_MED = `<p class="aviso-med">${svg("alerta")} <span><b>Informação, não receita.</b> Antes de usar qualquer planta ou fitoterápico, converse com seu médico ou farmacêutico, sobretudo se toma outros remédios: plantas também interagem com eles. Nenhuma planta substitui um tratamento.</span></p>`;
+  const usoMedicinal = p => {
+    const m = medDe(p); if (!m) return "";
+    let [rot, expl] = NIV[m.n] || ["", ""];
+    if (m.f === "rename") expl = "Faz parte dos fitoterápicos da Relação Nacional de Medicamentos Essenciais, escolhidos pelo Ministério da Saúde por eficácia e segurança.";
+    if (m.f === "ema") expl = "Reconhecida pela Agência Europeia de Medicamentos por um longo histórico de uso seguro.";
+    const fonte = m.n === "remedio" ? "história da farmacologia" : m.f === "rename" ? "Ministério da Saúde, Relação Nacional de Medicamentos Essenciais (RENAME)"
+      : m.f === "ema" ? "Agência Europeia de Medicamentos, monografia de uso tradicional" : "Anvisa, Instrução Normativa nº 2/2014" + (m.sus ? "; Relação Nacional de Medicamentos Essenciais (RENAME)" : "");
+    return `<section class="bloco uso-medicinal"><h2>${svg("cruz")} Uso medicinal</h2>
+      <p class="selo-med nivel-${m.n}"><b>${esc(rot)}</b>${m.sus ? `<span class="sus">Oferecido pelo SUS</span>` : ""}</p>
+      <p class="nota">${esc(expl)}</p>
+      ${m.r ? `<p><b>Remédio:</b> ${esc(m.r)}</p>` : ""}
+      <p><b>Para que serve:</b> ${esc(m.u)}</p>
+      <dl class="med-dados">${m.p ? `<div><dt>Parte usada</dt><dd>${esc(m.p)}</dd></div>` : ""}${m.v ? `<div><dt>Como se usa</dt><dd>${esc(m.v)}</dd></div>` : ""}</dl>
+      ${m.c ? `<p class="cuidado-med"><b>Cuidado.</b> ${esc(m.c)}</p>` : ""}
+      ${AVISO_MED}
+      <p class="nota">Fonte: ${fonte}. <a href="#/colecao/medicinais">Ver todas as plantas medicinais</a></p>
+    </section>`;
+  };
   const colDe = new Map(); // id da planta -> [{col, nota}]
   COL.forEach(c => c.grupos.forEach(g => g.plantas.forEach(([nome, nota]) => {
     const p = casaNome(nome); if (!p) return;
@@ -236,6 +279,7 @@
         <a class="botao voltar" href="#/colecoes">${svg("voltar")} Coleções</a>
         <header class="titulo-ambiente"><p class="selo">Coleção</p><h1>${esc(c.nome)}</h1><p>${esc(c.frase)}</p></header>
         ${c.texto.map(t => `<p class="abertura">${esc(t)}</p>`).join("")}
+        ${c.aviso ? AVISO_MED : ""}
         <div class="linha-botoes"><button class="botao" data-folhear-col="${c.id}">${svg("olho")} Folhear as ${todas.length} pranchas</button></div>
         ${c.grupos.map(grupo).join("")}
         <p class="nota fonte-colecao">Fonte: ${esc(c.fonte)}</p>
@@ -310,6 +354,7 @@
           <div class="cartao curiosidade"><h3>Curiosidade</h3><p>${esc(f.curiosidade)}</p></div>
           ${f.brasil ? `<div class="cartao brasil"><h3>No Brasil</h3><p>${esc(f.brasil)}</p></div>` : ""}` : ""}
         ${fichaArvore(p)}
+        ${usoMedicinal(p)}
         ${nasColecoes(p)}
         ${w.t ? `<section class="bloco wiki"><h2>Na Wikipédia</h2>${w.n ? `<p class="nota-atlas"><b>Nota do atlas:</b> ${esc(w.n)}</p>` : ""}<p>${esc(w.t)}</p>
           <p class="nota">${w.a ? "Trecho adaptado do verbete" : "Trecho do verbete"} <a href="${w.u}" target="_blank" rel="noopener">${esc(decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " "))}</a>, da Wikipédia em português, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></section>` : ""}

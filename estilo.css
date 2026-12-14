@@ -431,3 +431,22 @@ html[data-tema="escuro"] .itens-colecao .mini img{mix-blend-mode:normal}
   .itens-colecao{grid-template-columns:repeat(2,minmax(0,1fr))}
   main[data-tela="colecao"] .abertura{max-width:46rem}
 }
+
+/* ---------- uso medicinal ---------- */
+.uso-medicinal{background:var(--folha);box-shadow:var(--sombra);border-radius:3px;padding:1rem 1.1rem 1.1rem;border-top:5px solid #6d8a5a}
+.uso-medicinal h2 svg{width:1.2rem;height:1.2rem;vertical-align:-.1em;color:#6d8a5a}
+.selo-med{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0}
+.selo-med b{display:inline-block;padding:.2em .7em;border-radius:.4em;font-size:.95rem}
+.nivel-remedio b{background:#e3e0f1;color:#2f2a5c}
+.nivel-fitoterapico b{background:#dfe9d8;color:#24401f}
+.nivel-tradicional b{background:#efe7c9;color:#4d3f0c}
+.selo-med .sus{display:inline-block;padding:.2em .7em;border-radius:.4em;font-size:.9rem;font-weight:700;background:#d9e6f2;color:#1d3d63}
+.med-dados{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.6rem 0}
+.med-dados dt{font-size:.85rem;color:var(--suave)}
+.med-dados dd{margin:0;font-weight:600}
+.cuidado-med{background:#f6ebe3;border-left:4px solid #b4572e;padding:.6rem .8rem;border-radius:2px;color:#4a2412}
+.aviso-med{display:flex;gap:.6rem;align-items:flex-start;background:#eef2f6;border-radius:4px;padding:.7rem .8rem;font-size:.95rem;line-height:1.45}
+.aviso-med svg{flex:0 0 1.3rem;width:1.3rem;height:1.3rem;color:#1d3d63;margin-top:.1rem}
+html[data-tema="escuro"] .cuidado-med{background:#3a2a22;color:#f3ddd0}
+html[data-tema="escuro"] .aviso-med{background:#24303b}
+html[data-tema="escuro"] .nivel-remedio b,html[data-tema="escuro"] .nivel-fitoterapico b,html[data-tema="escuro"] .nivel-tradicional b,html[data-tema="escuro"] .selo-med .sus{filter:brightness(.85)}
